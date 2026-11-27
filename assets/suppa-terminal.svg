@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Suppa-Terminal</title>
+  <desc>Dark rounded tile with a violet-pink border and an illuminated blue terminal prompt.</desc>
+  <defs>
+    <radialGradient id="background">
+      <stop stop-color="#292334"/>
+      <stop offset="1" stop-color="#17171f"/>
+    </radialGradient>
+    <linearGradient id="tile" x2="0" y2="1">
+      <stop stop-color="#2d2b3a"/>
+      <stop offset="1" stop-color="#191920"/>
+    </linearGradient>
+    <linearGradient id="border">
+      <stop stop-color="#7661bd"/>
+      <stop offset="1" stop-color="#ac5ba6"/>
+    </linearGradient>
+    <linearGradient id="light" x2="0" y2="1">
+      <stop stop-color="#d8faff"/>
+      <stop offset=".5" stop-color="#a1d7ff"/>
+      <stop offset="1" stop-color="#9389ff"/>
+    </linearGradient>
+    <filter id="halo" x="-.5" y="-.5" width="2" height="2">
+      <feGaussianBlur stdDeviation="13"/>
+    </filter>
+    <filter id="glow" x="-.3" y="-.3" width="1.6" height="1.6">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <g id="terminal" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="139" y="169" width="234" height="178" rx="22"/>
+      <path d="M139 211H373"/>
+      <path d="M184 246L219 276L184 306M255 306H310"/>
+    </g>
+  </defs>
+  <rect width="512" height="512" fill="url(#background)"/>
+  <rect x="84" y="98" width="344" height="346" rx="68" fill="none"
+        stroke="#66308b" stroke-width="12" opacity=".38" filter="url(#halo)"/>
+  <rect x="84" y="98" width="344" height="350" rx="68" fill="#18141f"
+        stroke="#572578" stroke-width="4" opacity=".7"/>
+  <rect x="84" y="82" width="344" height="348" rx="68" fill="url(#tile)"
+        stroke="url(#border)" stroke-width="4"/>
+  <use href="#terminal" transform="translate(0 5)" stroke="#5854c7" stroke-width="15" opacity=".6"/>
+  <use href="#terminal" stroke="#70a8ff" stroke-width="16" opacity=".65" filter="url(#glow)"/>
+  <use href="#terminal" stroke="#5768ce" stroke-width="12"/>
+  <use href="#terminal" stroke="url(#light)" stroke-width="8"/>
+  <use href="#terminal" stroke="#e5fbff" stroke-width="2" opacity=".85"/>
+  <g fill="#b7e6ff">
+    <circle cx="159" cy="190" r="3"/>
+    <circle cx="171" cy="190" r="3"/>
+    <circle cx="183" cy="190" r="3"/>
+  </g>
+</svg>

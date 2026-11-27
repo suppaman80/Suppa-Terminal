@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101019">
+  <meta name="description" content="Suppa-Terminal is a native Linux terminal with searchable command guides tailored to your distribution.">
+  <title>Suppa-Terminal | Suppaworld</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="wrap header">
+    <a class="brand" href="./"><span aria-hidden="true">&gt;_</span> Suppaworld</a>
+    <nav aria-label="Main navigation">
+      <a href="#features">Features</a>
+      <a href="#install">Build &amp; install</a>
+      <a href="https://github.com/suppaman80/Suppa-Terminal">GitHub</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <p class="kicker">NATIVE LINUX TOOLS / TERMINAL</p>
+        <h1 id="title">Suppa<span>-Terminal</span></h1>
+        <p class="lead">A real Linux shell with a searchable command guide alongside it. Find the right command for your distribution, read what it does, and run it when you're ready.</p>
+        <div class="actions">
+          <a class="button primary" href="#install">Build from source</a>
+          <a class="button" href="https://github.com/suppaman80/Suppa-Terminal">View on GitHub</a>
+        </div>
+        <p class="tags">Rust + egui <span>&middot;</span> Linux desktop <span>&middot;</span> GPL-3.0-or-later</p>
+      </div>
+      <figure class="preview">
+        <div class="preview-bar"><i aria-hidden="true"></i> Suppa-Terminal</div>
+        <div class="preview-grid">
+          <div class="shell"><span>$</span> ls -F<br>commands/ &nbsp; src/<br>README.md &nbsp; Cargo.toml<br><br><span>$</span> <b class="cursor" aria-hidden="true"></b></div>
+          <div class="catalog">
+            <strong>Command catalog</strong>
+            <ul><li>Files and permissions</li><li>Services and logs</li><li>Docker and Podman</li></ul>
+          </div>
+        </div>
+        <figcaption>Illustration of the terminal and command catalog</figcaption>
+      </figure>
+    </section>
+
+    <section id="features" class="section">
+      <p class="kicker">BUILT FOR THE LINUX DESKTOP</p>
+      <h2>Your shell, with a guide alongside.</h2>
+      <div class="features">
+        <article><h3>Interactive terminal</h3><p>Use your default shell or start clean Bash when available. Resize or hide the catalog and guide to give the terminal more room.</p></article>
+        <article><h3>Distribution-aware catalog</h3><p>Search syntax, options and examples. Find guidance for Fedora/Nobara, Debian/Ubuntu, Bazzite, Arch, openSUSE and Alpine.</p></article>
+        <article><h3>Review before running</h3><p>Edit command parameters, copy examples and review risk labels. Commands rated high risk ask for confirmation. This is not a sandbox.</p></article>
+      </div>
+    </section>
+
+    <section id="install" class="section">
+      <p class="kicker">GET STARTED</p>
+      <h2>Build from source</h2>
+      <p>Use a recent stable Rust toolchain and a Linux desktop session with X11 or Wayland.</p>
+      <pre><code>git clone https://github.com/suppaman80/Suppa-Terminal.git
+cd Suppa-Terminal
+cargo run --locked</code></pre>
+      <p>See the <a href="https://github.com/suppaman80/Suppa-Terminal#build-test-and-packaging">build and packaging guide</a> for local installation and AppImage instructions.</p>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span>Suppaworld / Suppa-Terminal</span>
+    <a href="https://github.com/suppaman80/Suppa-Terminal/blob/main/LICENSE">GPL-3.0-or-later</a>
+  </footer>
+</body>
+</html>

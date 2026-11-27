@@ -1,0 +1,5725 @@
+[[command]]
+title = "Directory corrente"
+command = "pwd"
+description = "Mostra il percorso della directory corrente."
+category = "File e directory"
+needs_edit = false
+guide = ""
+example = ""
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Elenco dettagliato"
+command = "ls -lah"
+description = "Elenca file, dimensioni e file nascosti."
+category = "File e directory"
+needs_edit = false
+guide = """
+ls elenca contenuti di file e directory.
+
+OPZIONI
+-l: formato dettagliato con permessi, proprietario e data.
+-a: include i nomi nascosti che iniziano con un punto.
+-h: dimensioni leggibili in formato -l.
+-t: ordina per data di modifica.
+-S: ordina per dimensione.
+-R: visita ricorsivamente le sottodirectory.
+
+Le opzioni brevi si possono combinare: -lah equivale a -l -a -h."""
+example = "ls -lahS /var/log"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Trova testo nei file"
+command = 'grep -Rni "<testo>" <percorso>'
+description = "Cerca testo nei file a partire dal percorso indicato."
+category = "File e directory"
+needs_edit = true
+guide = """
+grep cerca testo nei file.
+
+OPZIONI
+-r: ricerca ricorsivamente, seguendo i link simbolici passati come argomenti.
+-R: ricerca ricorsivamente e segue i link simbolici incontrati.
+-n: mostra il numero di riga.
+-i: ignora maiuscole e minuscole.
+-v: mostra le righe che NON corrispondono.
+-l: mostra solo i nomi dei file trovati.
+-E: abilita espressioni regolari estese.
+
+COMBINAZIONI UTILI
+-Rni combina ricerca ricorsiva, numeri di riga e ricerca senza distinzione tra maiuscole e minuscole.
+--include='*.conf' limita la ricerca ai file con quel modello.
+Usa virgolette intorno a frasi o modelli per evitare che la shell li interpreti."""
+example = """grep -Rni --include='*.log' "connection refused" /var/log"""
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Trova file"
+command = 'find <percorso> -iname "<nome>"'
+description = "Cerca file per nome in una directory."
+category = "File e directory"
+needs_edit = true
+guide = '''
+find attraversa una directory e valuta ogni elemento trovato.
+
+TEST E AZIONI
+-name: corrispondenza del nome, distingue maiuscole/minuscole.
+-iname: come -name, senza distinzione tra maiuscole/minuscole.
+-type f: solo file; -type d: solo directory.
+-mtime -7: modificati negli ultimi 7 giorni.
+-size +100M: più grandi di 100 MiB.
+
+ESECUZIONE DI AZIONI
+-print è l'azione predefinita. -delete elimina gli elementi corrispondenti: controlla prima l'elenco senza -delete.
+-exec comando {} \; esegue un comando per ogni risultato; {} rappresenta il percorso trovato.'''
+example = "find ~/Documenti -type f -iname '*.pdf' -mtime -30"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Crea archivio compresso"
+command = "tar -czf <archivio.tar.gz> <percorso>"
+description = "Crea un archivio tar compresso con gzip."
+category = "File e directory"
+needs_edit = true
+guide = """
+tar raggruppa file e directory, conservando la struttura dei percorsi.
+
+OPZIONI
+-c: crea un archivio.
+-z: comprime/decomprime con gzip.
+-f FILE: specifica il file archivio (deve precedere il nome).
+-v: mostra i file elaborati.
+
+Per aggiungere più percorsi, elencali dopo il nome dell'archivio. Evita di creare l'archivio dentro la directory che stai archiviando."""
+example = "tar -czf backup-home.tar.gz ~/Documenti ~/Immagini"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Elenca contenuto archivio"
+command = "tar -tzf <archivio.tar.gz>"
+description = "Mostra i percorsi contenuti in un archivio gzip senza estrarli."
+category = "File e directory"
+needs_edit = true
+guide = """
+Controlla l'elenco prima di estrarre archivi ricevuti da terzi.
+
+OPZIONI
+-t: elenca il contenuto.
+-z: usa gzip.
+-f FILE: legge il file indicato.
+-v: mostra dettagli aggiuntivi.
+
+Per estrarre in una directory specifica si usa 'tar -xzf ARCHIVIO -C DIRECTORY'. Verifica prima che i percorsi nell'archivio siano attesi."""
+example = "tar -tzvf backup-home.tar.gz"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Sincronizza file con rsync"
+command = "rsync -avh --progress <origine> <destinazione>"
+description = "Copia o aggiorna file mostrando il progresso e preservando i metadati comuni."
+category = "File e directory"
+needs_edit = true
+guide = """
+rsync trasferisce solo le differenze quando possibile. Se non è installato, aggiungi il pacchetto rsync con il gestore della tua distribuzione.
+
+OPZIONI
+-a: modalità archivio, ricorsiva e conserva metadati comuni.
+-v: dettagli; -h: dimensioni leggibili.
+--progress: progresso per file.
+-n / --dry-run: simulazione senza modifiche.
+--delete: elimina dalla destinazione ciò che manca all'origine: controlla attentamente prima di usarlo.
+
+La barra finale nell'origine cambia il risultato: origine/ copia il contenuto, origine copia la directory stessa."""
+example = "rsync -avh --progress ~/Documenti/ /media/backup/Documenti/"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Modifica permessi file"
+command = "chmod u+x <file>"
+description = "Aggiunge il permesso di esecuzione al proprietario del file."
+category = "File e directory"
+needs_edit = true
+guide = """
+chmod cambia i bit di permesso.
+
+FORMA SIMBOLICA
+u/g/o/a: proprietario/gruppo/altri/tutti.
++: aggiunge; -: rimuove; =: imposta esattamente.
+r/w/x: lettura/scrittura/esecuzione.
+
+FORMA NUMERICA
+4=lettura, 2=scrittura, 1=esecuzione; si sommano per proprietario, gruppo e altri. Esempio 640 = rw-r-----.
+
+Evita chmod -R con valori ampi come 777: può rendere file sensibili modificabili da tutti."""
+example = """
+chmod u+x script.sh
+chmod 640 credenziali.conf"""
+risk = "caution"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Cambia proprietario file"
+command = "sudo chown <utente>:<gruppo> <percorso>"
+description = "Assegna un file a un utente e a un gruppo esistenti."
+category = "File e directory"
+needs_edit = true
+guide = """
+chown modifica la proprietà; spesso richiede sudo.
+
+VARIANTI
+chown UTENTE FILE: cambia solo utente.
+chown :GRUPPO FILE: cambia solo gruppo.
+-R: ricorsivo su directory e contenuto.
+
+Prima verifica il percorso con 'ls -l'. Un cambio ricorsivo sul percorso sbagliato può rendere inutilizzabili file di sistema o profili."""
+example = "sudo chown riky:riky /srv/dati/report.txt"
+risk = "caution"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Estrai righe con sed"
+command = "sed -n '<inizio>,<fine>p' <file>"
+description = "Stampa solo un intervallo di righe senza modificare il file."
+category = "File e directory"
+needs_edit = true
+guide = """
+sed elabora testo riga per riga. Con -n non stampa tutto automaticamente; l'indirizzo seguito da p stampa solo le righe selezionate.
+
+VARIANTI
+'10p': stampa la riga 10.
+'10,20p': righe da 10 a 20.
+'/errore/p': righe che contengono errore.
+
+La sostituzione senza -i scrive su standard output. -i modifica il file: fai una copia di sicurezza prima di usarla."""
+example = "sed -n '1,20p' /etc/os-release"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Spazio dischi"
+command = "df -h"
+description = "Mostra lo spazio usato e disponibile sui filesystem."
+category = "Sistema"
+needs_edit = false
+guide = """
+df riporta capacità, spazio usato e disponibile dei filesystem montati.
+
+OPZIONI
+-h: unità leggibili (KiB, MiB, GiB).
+-T: mostra anche il tipo di filesystem.
+-i: mostra l'uso degli inode invece dello spazio in byte.
+--total: aggiunge un totale.
+
+Per controllare una directory specifica, passa il suo percorso: verrà mostrato il filesystem che la contiene."""
+example = "df -hT /home"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Memoria"
+command = "free -h"
+description = "Mostra memoria RAM e swap."
+category = "Sistema"
+needs_edit = false
+guide = """
+free riassume RAM e swap. La colonna 'available' stima la memoria utilizzabile senza ricorrere allo swap.
+
+OPZIONI
+-h: unità leggibili.
+-m / -g: valori in MiB o GiB.
+-w: separa cache e buffer.
+-s SECONDI: aggiorna periodicamente; interrompi con Ctrl+C."""
+example = "free -h -w"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Processi"
+command = "ps aux"
+description = "Elenca i processi in esecuzione."
+category = "Sistema"
+needs_edit = false
+guide = """
+ps crea una fotografia dei processi; non è una vista aggiornata in tempo reale.
+
+FORME COMUNI
+ps aux: tutti i processi con formato BSD, CPU e memoria.
+ps -ef: formato Unix esteso con PPID.
+ps -u NOME: processi di un utente.
+ps -p PID -o pid,ppid,stat,etime,cmd: seleziona un PID e le colonne.
+
+Per aggiornamento continuo usa top o btop (se installato)."""
+example = "ps -p 1234 -o pid,ppid,stat,etime,cmd"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Spazio directory"
+command = "du -sh ."
+description = "Mostra lo spazio occupato dalla directory corrente."
+category = "Sistema"
+needs_edit = false
+guide = """
+du stima lo spazio occupato da file e directory; i risultati possono differire dalla dimensione apparente dei file o da df.
+
+OPZIONI
+-s: riepilogo, senza dettaglio per ogni elemento.
+-h: unità leggibili.
+-d 1: mostra un livello di sottodirectory.
+--apparent-size: conta la dimensione logica dei file.
+
+L'accesso può essere negato per directory non leggibili."""
+example = "du -h --max-depth=1 ~/"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Interfacce di rete"
+command = "ip address"
+description = "Mostra interfacce e indirizzi di rete."
+category = "Rete"
+needs_edit = false
+guide = """
+Il comando ip gestisce e ispeziona interfacce, indirizzi e rotte. Questa forma mostra l'indirizzo e lo stato di ogni interfaccia.
+
+VARIANTI
+ip -br address: riepilogo compatto, una riga per interfaccia.
+ip -4 address: solo IPv4.
+ip -6 address: solo IPv6.
+ip link: stato e parametri di livello collegamento.
+ip -s link: aggiunge contatori di pacchetti ed errori.
+
+La parola 'UP' indica che l'interfaccia è amministrativamente attiva; non garantisce da sola l'accesso a Internet."""
+example = "ip -br address"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Connettivita'"
+command = "ping -c 4 1.1.1.1"
+description = "Verifica la connettivita' verso Cloudflare DNS."
+category = "Rete"
+needs_edit = false
+guide = """
+ping invia richieste ICMP Echo e misura le risposte. Un mancato riscontro può dipendere dal firewall o dal server e non prova sempre che la rete sia guasta.
+
+OPZIONI LINUX
+-c NUMERO: termina dopo un numero di richieste.
+-i SECONDI: intervallo tra richieste (valore minimo normalmente 0.2 s per utenti non privilegiati).
+-W SECONDI: tempo massimo di attesa per una risposta.
+-s BYTE: dimensione del payload ICMP, senza contare le intestazioni.
+-l NUMERO: precarica/invia rapidamente un numero di pacchetti prima di passare al ritmo normale; non imposta la dimensione.
+-4 / -6: forza IPv4 o IPv6.
+-I INTERFACCIA: sceglie l'interfaccia o l'indirizzo sorgente.
+
+Per ping prolungati ometti -c e interrompi con Ctrl+C. L'uso di -l con valori elevati può richiedere privilegi amministrativi e generare molto traffico."""
+example = """
+ping -c 4 -W 2 1.1.1.1
+ping -c 4 -s 1200 1.1.1.1"""
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Route di rete"
+command = "ip route"
+description = "Mostra la tabella di routing."
+category = "Rete"
+needs_edit = false
+guide = """
+Mostra le rotte IPv4 del kernel, compresa la route predefinita (default) e il gateway.
+
+VARIANTI
+ip -6 route: tabella IPv6.
+ip route get INDIRIZZO: mostra la route scelta per una destinazione specifica.
+ip rule: mostra le regole di routing basate su policy.
+
+La modifica delle route con 'ip route add/del' è temporanea e richiede privilegi; per configurazioni permanenti usa NetworkManager."""
+example = "ip route get 1.1.1.1"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Mount e filesystem attivi"
+command = "findmnt"
+description = "Mostra filesystem montati, sorgenti e punti di mount in forma ad albero."
+category = "Storage e dischi"
+needs_edit = false
+guide = """
+findmnt legge le informazioni dei mount correnti.
+
+OPZIONI
+-T PERCORSO: mostra il filesystem che contiene un percorso.
+-t TIPO: filtra per tipo, ad esempio ext4 o btrfs.
+-o TARGET,SOURCE,FSTYPE,OPTIONS: seleziona colonne.
+
+Non modifica mount o partizioni."""
+example = "findmnt -T /home"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Dischi e partizioni"
+command = "lsblk -f"
+description = "Mostra dischi, partizioni, filesystem, UUID ed eventuali mount point."
+category = "Storage e dischi"
+needs_edit = false
+guide = """
+lsblk legge la topologia dei dispositivi a blocchi e non modifica i dischi.
+
+OPZIONI
+-f: filesystem, UUID ed etichette.
+-o NAME,SIZE,FSTYPE,MOUNTPOINTS: seleziona le colonne.
+-p: percorsi completi sotto /dev.
+
+Confronta l'output con findmnt e blkid prima di operazioni su un dispositivo."""
+example = "lsblk -o NAME,SIZE,FSTYPE,UUID,MOUNTPOINTS"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "UUID e filesystem dei dischi"
+command = "sudo blkid"
+description = "Mostra UUID, etichette e tipi dei filesystem rilevati."
+category = "Storage e dischi"
+needs_edit = false
+guide = """
+blkid interroga i dispositivi a blocchi e mostra identificatori utili per configurare mount persistenti.
+
+OPZIONI
+-o list: formato tabellare.
+-s UUID -o value DISPOSITIVO: stampa solo l'UUID.
+
+È informativo: non formatta né cambia le partizioni. Verifica con lsblk prima di usare un UUID in /etc/fstab."""
+example = "sudo blkid -o list"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Esplora spazio con ncdu"
+command = "ncdu <percorso>"
+description = "Esplora interattivamente le directory ordinate per spazio occupato."
+category = "Storage e dischi"
+needs_edit = true
+guide = """
+ncdu offre una vista navigabile dell'uso disco. È uno strumento opzionale: potrebbe essere necessario installare il pacchetto ncdu.
+
+OPZIONI
+-x: resta sullo stesso filesystem.
+-q: riduce gli aggiornamenti dello schermo durante la scansione.
+
+La modalità interattiva può includere funzioni di eliminazione: in questa guida usala per analizzare, non cancellare elementi senza controllare il percorso."""
+example = "ncdu -x /home"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Salute SMART del disco"
+command = "sudo smartctl -a <dispositivo>"
+description = "Legge attributi SMART e risultati diagnostici di un disco."
+category = "Storage e dischi"
+needs_edit = true
+guide = """
+smartctl appartiene al pacchetto smartmontools e potrebbe non essere installato. Sostituisci il segnaposto con il dispositivo mostrato da lsblk, ad esempio /dev/sda o /dev/nvme0.
+
+OPZIONI
+-a: informazioni e attributi disponibili.
+-H: riepilogo dello stato SMART.
+-x: informazioni estese.
+
+Il responso SMART è un indicatore, non una garanzia che il disco sia sano. Su adattatori USB alcuni dati potrebbero non essere esposti."""
+example = "sudo smartctl -a /dev/sda"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Stato SMART di un NVMe"
+command = "sudo nvme smart-log <dispositivo>"
+description = "Legge temperatura, usura e contatori SMART di un SSD NVMe."
+category = "Storage e dischi"
+needs_edit = true
+guide = """
+Il comando richiede il pacchetto nvme-cli e un dispositivo NVMe, in genere /dev/nvme0.
+
+VARIANTI
+nvme list: elenca controller e namespace.
+nvme id-ctrl DISPOSITIVO: informazioni del controller.
+nvme smart-log DISPOSITIVO: dati diagnostici; è una lettura, non avvia test né modifica il dispositivo."""
+example = "sudo nvme smart-log /dev/nvme0"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Directory più pesanti sul filesystem"
+command = "du -xhd1 <percorso>"
+description = "Confronta lo spazio occupato dalle sottodirectory senza attraversare altri filesystem."
+category = "Storage e dischi"
+needs_edit = true
+guide = """
+Questa sintassi usa le opzioni GNU di du (coreutils); su Alpine BusyBox alcune opzioni possono differire.
+
+-x: resta sul filesystem di partenza.
+-h: dimensioni leggibili.
+-d 1: un livello di profondità.
+
+Per ordinare i risultati per dimensione puoi usare 'du -xah PERCORSO | sort -h'."""
+example = "du -xhd1 /home"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Messaggi del kernel"
+command = "dmesg -T"
+description = "Mostra il buffer dei messaggi del kernel con orari leggibili."
+category = "Avvio e kernel"
+needs_edit = false
+guide = """
+Utile per cercare errori di driver, USB, storage e dispositivi durante l'avvio.
+
+OPZIONI
+-T: converte i timestamp in date leggibili (approssimative).
+-l err: mostra priorità error e più gravi, se supportato.
+-w: segue i nuovi messaggi.
+
+Su alcune distribuzioni la lettura può essere limitata; usa 'sudo dmesg' oppure 'journalctl -k -b'. Evita di condividere output che riveli dettagli hardware o del sistema."""
+example = "dmesg -T --level=err,warn"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "other",
+]
+
+[[command]]
+title = "Versione del kernel attivo"
+command = "uname -r"
+description = "Mostra la versione del kernel attualmente in esecuzione."
+category = "Avvio e kernel"
+needs_edit = false
+guide = """
+uname descrive il kernel avviato, che può differire dalle versioni installate dopo un aggiornamento in attesa di riavvio.
+
+VARIANTI
+uname -a: informazioni complete.
+uname -m: architettura.
+uname -r: release del kernel."""
+example = "uname -a"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Dispositivi USB e topologia"
+command = "lsusb -t"
+description = "Mostra hub USB, porte, velocità e dispositivi collegati."
+category = "Hardware"
+needs_edit = false
+guide = """
+lsusb appartiene al pacchetto usbutils e potrebbe non essere installato.
+
+VARIANTI
+lsusb: elenco semplice con ID produttore/prodotto.
+lsusb -t: struttura ad albero e velocità del collegamento.
+lsusb -v: dettagli estesi; l'output può essere lungo."""
+example = "lsusb -t"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Dispositivi PCI e driver"
+command = "lspci -nnk"
+description = "Elenca dispositivi PCI con ID numerici e driver del kernel associato."
+category = "Hardware"
+needs_edit = false
+guide = """
+lspci appartiene al pacchetto pciutils; installalo con il package manager della distribuzione se manca.
+
+-nn: mostra ID numerici e nomi.
+-k: indica driver in uso e moduli candidati.
+-v: aggiunge dettagli.
+
+È particolarmente utile per GPU, Wi-Fi e controller di archiviazione."""
+example = "lspci -nnk"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Temperature e sensori"
+command = "sensors"
+description = "Legge le temperature e le misure esposte dai sensori hardware."
+category = "Hardware"
+needs_edit = false
+guide = """
+Il comando è fornito da lm_sensors e può richiedere installazione o configurazione dei moduli sensore.
+
+Alcuni dispositivi non espongono tutti i valori; temperature e nomi dipendono dall'hardware. La lettura non cambia le ventole né la configurazione termica."""
+example = "sensors"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Dettagli dispositivo udev"
+command = "udevadm info --query=all --name=<dispositivo>"
+description = "Mostra attributi udev e proprietà associate a un dispositivo."
+category = "Hardware"
+needs_edit = true
+guide = """
+udevadm interroga il database udev. Usa un percorso come /dev/sda, /dev/input/event0 o una periferica nota.
+
+OPZIONI
+--query=all: tutte le proprietà.
+--attribute-walk: risale gli attributi dei dispositivi genitori.
+--name: seleziona il nodo dispositivo.
+
+L'output può contenere seriali e identificatori univoci: controllalo prima di condividerlo."""
+example = "udevadm info --query=all --name=/dev/sda"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Processi ordinati per CPU"
+command = "top -o %CPU"
+description = "Mostra processi e utilizzo delle risorse aggiornati in tempo reale."
+category = "Prestazioni e processi"
+needs_edit = false
+guide = """
+top è interattivo: premi q per uscire.
+
+OPZIONI
+-o %CPU: ordina per uso CPU (procps top).
+-H: mostra i thread.
+-p PID: limita a uno o più processi.
+
+Premi E per cambiare unità della memoria riepilogativa, e per la memoria dei processi, M per ordinare per memoria e P per CPU."""
+example = "top -o %CPU"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "other",
+]
+
+[[command]]
+title = "Statistiche sistema periodiche"
+command = "vmstat 1"
+description = "Aggiorna ogni secondo statistiche su processi, memoria, swap, I/O e CPU."
+category = "Prestazioni e processi"
+needs_edit = false
+guide = """
+vmstat è fornito da procps (su alcune distribuzioni il pacchetto si chiama procps-ng).
+
+Il primo campione riassume il tempo trascorso dall'avvio; i campioni successivi descrivono l'intervallo appena trascorso.
+
+OPZIONI
+-n: non ripete le intestazioni.
+NUMERO: limita il numero di campioni, ad esempio 'vmstat 1 5'.
+
+Interrompi la modalità continua con Ctrl+C."""
+example = "vmstat -n 1 5"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Statistiche dettagliate dischi"
+command = "iostat -xz 1"
+description = "Mostra utilizzo e latenze dei dispositivi a blocchi in tempo reale."
+category = "Prestazioni e processi"
+needs_edit = false
+guide = """
+iostat è incluso in sysstat e può richiedere installazione.
+
+-x: statistiche estese.
+-z: nasconde dispositivi senza attività.
+NUMERO: intervallo in secondi; aggiungi un secondo numero per limitare i campioni.
+
+Valori di utilizzo elevati vanno interpretati insieme a latenza, throughput e carico dell'applicazione."""
+example = "iostat -xz 1 5"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Statistiche per processo"
+command = "pidstat -dur 1"
+description = "Mostra CPU, memoria e I/O suddivisi per processo."
+category = "Prestazioni e processi"
+needs_edit = false
+guide = """
+pidstat è fornito dal pacchetto sysstat e potrebbe non essere installato.
+
+-d: statistiche I/O.
+-u: CPU.
+-r: memoria.
+-p PID: seleziona un processo.
+NUMERO: intervallo in secondi; Ctrl+C interrompe.
+
+Usa il risultato per individuare processi attivi senza terminarli."""
+example = "pidstat -dur 1 5"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Trova processi che usano una porta"
+command = "sudo lsof -iTCP:<porta> -sTCP:LISTEN -n -P"
+description = "Identifica processi in ascolto su una porta TCP."
+category = "Prestazioni e processi"
+needs_edit = true
+guide = """
+lsof significa list open files e può richiedere installazione.
+
+-iTCP: filtra socket TCP.
+-sTCP:LISTEN: solo socket in ascolto.
+-n -P: evita risoluzione DNS e nomi dei servizi.
+
+L'assenza di output può significare che nessun processo ascolta su quella porta o che l'utente non ha i permessi per vederlo."""
+example = "sudo lsof -iTCP:8080 -sTCP:LISTEN -n -P"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Processo che usa un file"
+command = "fuser -v <percorso>"
+description = "Mostra i processi che stanno usando un file o una directory."
+category = "Prestazioni e processi"
+needs_edit = true
+guide = """
+fuser è fornito da psmisc.
+
+-v: output dettagliato con utente e tipo di accesso.
+-m: tratta il percorso come filesystem montato.
+
+Non aggiungere -k alla cieca: quell'opzione invia segnali e può terminare processi. Prima identifica il PID e capisci cosa sta facendo."""
+example = "sudo fuser -v /var/log"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Identità e gruppi utente"
+command = "id"
+description = "Mostra UID, GID e gruppi dell'utente corrente."
+category = "Utenti e permessi"
+needs_edit = false
+guide = """
+id senza argomenti descrive l'utente corrente.
+
+VARIANTI
+id NOME: identità di un utente.
+id -u: solo UID.
+id -g: gruppo primario.
+groups NOME: gruppi supplementari.
+
+Le modifiche ai gruppi di un utente spesso richiedono una nuova sessione per diventare effettive."""
+example = """
+id
+id -nG"""
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Cerca account utente"
+command = "getent passwd <utente>"
+description = "Interroga le sorgenti account configurate dal sistema."
+category = "Utenti e permessi"
+needs_edit = true
+guide = """
+getent rispetta NSS e può interrogare account locali o servizi di directory configurati.
+
+getent passwd: elenco degli account visibili.
+getent group NOME: dettagli di un gruppo.
+
+Non confondere /etc/passwd con il file delle password segrete: le password hash sono conservate separatamente."""
+example = "getent passwd root"
+risk = "caution"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Permessi sudo disponibili"
+command = "sudo -l"
+description = "Mostra quali comandi l'utente può eseguire tramite sudo."
+category = "Utenti e permessi"
+needs_edit = false
+guide = """
+sudo -l elenca le autorizzazioni applicabili all'utente corrente; sudo -l -U NOME richiede privilegi per interrogare un altro utente.
+
+È informativo e non esegue i comandi elencati. Non condividere l'output se rivela nomi utente o policy interne."""
+example = "sudo -l"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Analizza permessi lungo un percorso"
+command = "namei -l <percorso>"
+description = "Mostra permessi e proprietari di ogni componente di un percorso."
+category = "Utenti e permessi"
+needs_edit = true
+guide = """
+namei aiuta a capire perché un file non è accessibile: per attraversare un percorso servono permessi x sulle directory intermedie.
+
+-l: output dettagliato con modalità e proprietari.
+-n: non segue i collegamenti simbolici.
+
+Confronta i componenti in ordine, dal percorso radice fino al file."""
+example = "namei -l /var/lib/example/data.db"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Leggi ACL di un file"
+command = "getfacl <file>"
+description = "Mostra permessi POSIX e ACL estese di un file o directory."
+category = "Utenti e permessi"
+needs_edit = true
+guide = """
+getfacl/setfacl appartengono al pacchetto acl, che potrebbe non essere installato.
+
+L'output include proprietario, gruppo, permessi base e voci ACL nominate. La voce mask limita i permessi effettivi delle ACL di utenti e gruppi.
+
+Per confrontare più percorsi usa getfacl FILE1 FILE2."""
+example = "getfacl /srv/dati/report.txt"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Aggiungi una ACL utente"
+command = "setfacl -m u:<utente>:r-- <file>"
+description = "Aggiunge a un utente una regola ACL di sola lettura su un file."
+category = "Utenti e permessi"
+needs_edit = true
+guide = """
+setfacl modifica ACL e richiede il pacchetto acl.
+
+-m: modifica/aggiunge una voce.
+u: specifica un utente; r-- concede sola lettura.
+
+Verifica subito con getfacl. Per una directory, l'ACL predefinita e l'applicazione ricorsiva hanno effetti diversi; evita -R finché non hai controllato il risultato atteso."""
+example = "setfacl -m u:alice:r-- /srv/dati/report.txt"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Umask della shell"
+command = "umask -S"
+description = "Mostra i permessi predefiniti sottratti alla creazione di nuovi file."
+category = "Utenti e permessi"
+needs_edit = false
+guide = """
+umask è un builtin della shell e descrive quali permessi vengono rimossi dai valori iniziali.
+
+VARIANTI
+umask: formato ottale.
+umask -S: formato simbolico.
+
+Una modifica con 'umask VALORE' vale per la shell corrente e i processi figli; la persistenza dipende dai file di configurazione della shell."""
+example = """
+umask
+umask -S"""
+risk = "caution"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "other",
+]
+
+[[command]]
+title = "Interroga record DNS"
+command = "dig <dominio>"
+description = "Interroga DNS e mostra risposta, server e tempi della richiesta."
+category = "Rete"
+needs_edit = true
+guide = """
+dig è fornito da strumenti DNS (ad esempio bind-utils su Fedora, dnsutils su Debian/Ubuntu); potrebbe non essere installato.
+
+VARIANTI
++short: solo la risposta.
+A / AAAA / MX / TXT: tipo di record.
+@SERVER: interroga un resolver specifico.
++trace: segue la delega DNS, generando più richieste.
+
+Confronta il risultato con resolvectl status se usi systemd-resolved."""
+example = "dig +short A fedoraproject.org"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Resolver systemd"
+command = "resolvectl status"
+description = "Mostra DNS e domini di ricerca per link gestiti da systemd-resolved."
+category = "Rete"
+needs_edit = false
+guide = """
+resolvectl è disponibile solo se systemd-resolved è installato e attivo.
+
+VARIANTI
+resolvectl query DOMINIO: risolve un nome.
+resolvectl statistics: contatori della cache.
+resolvectl status INTERFACCIA: dettagli di un link.
+
+Se il comando non è disponibile, usa dig o controlla la configurazione del resolver della distribuzione."""
+example = "resolvectl query fedoraproject.org"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Traccia percorso di rete"
+command = "tracepath <host>"
+description = "Rileva il percorso IP verso un host e la MTU del cammino."
+category = "Rete"
+needs_edit = true
+guide = """
+tracepath è un'alternativa a traceroute e potrebbe essere fornito da iputils.
+
+Il percorso può essere incompleto se router o firewall filtrano i messaggi di diagnostica. Non equivale a una prova di raggiungibilità dell'applicazione finale."""
+example = "tracepath fedoraproject.org"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Misura percorso con mtr"
+command = "mtr --report --report-cycles 10 <host>"
+description = "Combina ping e traceroute per misurare perdita e latenza lungo il percorso."
+category = "Rete"
+needs_edit = true
+guide = """
+mtr è uno strumento opzionale; potrebbe chiamarsi mtr-tiny su Debian/Ubuntu.
+
+--report: produce un riepilogo e termina.
+--report-cycles NUMERO: numero di cicli.
+-n: non risolve nomi DNS.
+
+La perdita mostrata su un hop intermedio può essere solo rate limiting e non indicare perdita del traffico inoltrato. Usa un numero moderato di cicli."""
+example = "mtr --report --report-cycles 10 -n 1.1.1.1"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Dettagli scheda Ethernet"
+command = "sudo ethtool <interfaccia>"
+description = "Mostra link, velocità e capacità della scheda di rete."
+category = "Rete"
+needs_edit = true
+guide = """
+ethtool può non essere installato e funziona soprattutto con dispositivi Ethernet.
+
+VARIANTI
+ethtool -i INTERFACCIA: driver e firmware.
+ethtool -k INTERFACCIA: funzioni offload.
+ethtool -S INTERFACCIA: contatori driver.
+
+Le forme mostrate sono informative. Altre opzioni ethtool possono cambiare velocità o negoziazione del link."""
+example = "sudo ethtool -i enp3s0"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Reti Wi-Fi visibili"
+command = "nmcli device wifi list"
+description = "Elenca reti Wi-Fi se NetworkManager gestisce l'interfaccia wireless."
+category = "Rete"
+needs_edit = false
+guide = """
+nmcli è disponibile solo con NetworkManager; l'interfaccia wireless deve essere attiva.
+
+VARIANTI
+nmcli device wifi rescan: richiede una nuova scansione.
+nmcli device status: riepilogo dispositivi.
+
+La lista può mostrare SSID e indirizzi MAC di access point vicini: non condividere l'output senza controllarlo."""
+example = "nmcli device wifi list"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Cattura pacchetti di rete"
+command = "sudo tcpdump -i <interfaccia> -nn -c 50"
+description = "Cattura un numero limitato di pacchetti su un'interfaccia."
+category = "Rete"
+needs_edit = true
+guide = """
+tcpdump è opzionale e normalmente richiede privilegi elevati.
+
+-i INTERFACCIA: scheda da osservare.
+-nn: niente risoluzione di nomi o porte.
+-c NUMERO: termina dopo quel numero di pacchetti.
+
+PRIVACY: le catture possono contenere indirizzi, nomi host e dati non cifrati. Limita interfaccia, quantità e filtro, salva i file solo se necessario e non catturare traffico altrui senza autorizzazione."""
+example = "sudo tcpdump -i enp3s0 -nn -c 50 'port 53'"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Installa Podman"
+command = "sudo apt install podman"
+description = "Installa Podman dai repository Ubuntu o Debian."
+category = "Podman"
+needs_edit = true
+guide = """
+Installa Podman dai repository della distribuzione. Aggiorna prima gli indici con sudo apt update e controlla le eventuali sostituzioni proposte da APT.
+
+A differenza di Docker, Podman è rootless per impostazione predefinita e non richiede un daemon di sistema; sudo podman usa uno storage rootful separato."""
+example = "sudo apt install podman"
+risk = "caution"
+distros = ["ubuntu-debian"]
+
+[[command]]
+title = "Installa Podman"
+command = "sudo dnf install podman"
+description = "Installa Podman dai repository Fedora o Nobara."
+category = "Podman"
+needs_edit = true
+guide = """
+Installa Podman dai repository configurati. Verifica il riepilogo di DNF prima di confermare.
+
+A differenza di Docker, Podman è rootless per impostazione predefinita e non richiede un daemon di sistema; sudo podman usa uno storage rootful separato."""
+example = "sudo dnf install podman"
+risk = "caution"
+distros = ["fedora-nobara"]
+
+[[command]]
+title = "Installazione Podman su Bazzite"
+command = "command -v podman"
+description = "Verifica se Podman è già disponibile sul sistema atomico."
+category = "Podman"
+needs_edit = false
+guide = """
+Bazzite include Podman per impostazione predefinita: questo comando verifica solo che l'eseguibile sia nel PATH, senza installare nulla. Non usare dnf per modificare l'host su un sistema atomico.
+
+Se Podman non è presente, valuta di lavorare in un Distrobox o verifica la procedura supportata dalla tua versione di Bazzite."""
+example = "command -v podman"
+risk = "safe"
+distros = ["bazzite"]
+
+[[command]]
+title = "Installa Podman"
+command = "sudo pacman -S podman"
+description = "Installa Podman dai repository Arch."
+category = "Podman"
+needs_edit = true
+guide = """
+Installa Podman dai repository abilitati. Su Arch aggiorna il sistema con sudo pacman -Syu prima di installare pacchetti: gli aggiornamenti parziali non sono supportati.
+
+Podman è rootless per impostazione predefinita; sudo podman usa uno storage rootful separato."""
+example = "sudo pacman -S podman"
+risk = "caution"
+distros = ["arch"]
+
+[[command]]
+title = "Installa Podman"
+command = "sudo zypper install podman"
+description = "Installa Podman dai repository openSUSE."
+category = "Podman"
+needs_edit = true
+guide = """
+Installa Podman dai repository configurati. Controlla il riepilogo di zypper prima di confermare.
+
+Podman è rootless per impostazione predefinita; sudo podman usa uno storage rootful separato."""
+example = "sudo zypper install podman"
+risk = "caution"
+distros = ["opensuse"]
+
+[[command]]
+title = "Installa Podman"
+command = "sudo apk add podman"
+description = "Installa Podman dai repository Alpine."
+category = "Podman"
+needs_edit = true
+guide = """
+Installa Podman dal repository community di Alpine: verifica che sia abilitato per la tua release.
+
+Podman è rootless per impostazione predefinita; sudo podman usa uno storage rootful separato."""
+example = "sudo apk add podman"
+risk = "caution"
+distros = ["alpine"]
+
+[[command]]
+title = "Installazione Podman"
+command = "command -v podman"
+description = "Verifica se Podman è presente nel PATH."
+category = "Podman"
+needs_edit = false
+guide = """
+Questo comando verifica solo la presenza dell'eseguibile, non installa Podman. Per installarlo consulta la documentazione della tua distribuzione: pacchetto e repository dipendono dal sistema e dalla versione.
+
+Podman è rootless per impostazione predefinita; sudo podman usa uno storage rootful separato."""
+example = "command -v podman"
+risk = "safe"
+distros = ["other"]
+
+[[command]]
+title = "Container Podman attivi"
+command = "podman ps -a"
+description = "Elenca container in esecuzione e arrestati."
+category = "Podman"
+needs_edit = false
+guide = """
+Podman potrebbe non essere installato. In modalità rootless vede i container dell'utente; 'sudo podman' usa uno storage separato.
+
+OPZIONI
+-a: include container arrestati.
+-q: solo ID.
+--filter status=running: filtra per stato.
+
+Per controllare output e dettagli usa podman logs o podman inspect."""
+example = "podman ps -a"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Immagini Podman"
+command = "podman images"
+description = "Elenca immagini container locali."
+category = "Podman"
+needs_edit = false
+guide = """
+Le immagini possono occupare molto spazio, ma l'elenco non elimina nulla.
+
+OPZIONI
+-a: include immagini intermedie.
+--digests: mostra digest.
+--no-trunc: evita di abbreviare gli ID.
+
+Non confondere rmi (rimuove immagini) con ps, che mostra container."""
+example = "podman images --digests"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Uso risorse container"
+command = "podman stats --no-stream"
+description = "Mostra CPU, memoria, rete e I/O dei container."
+category = "Podman"
+needs_edit = false
+guide = """
+Senza --no-stream Podman aggiorna continuamente la tabella; Ctrl+C interrompe.
+
+Puoi specificare uno o più nomi/ID per limitare i risultati. Il comando è informativo e non cambia i container."""
+example = "podman stats --no-stream"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Log di un container"
+command = "podman logs --tail 100 <container>"
+description = "Mostra le ultime righe di log prodotte da un container."
+category = "Podman"
+needs_edit = true
+guide = """
+Sostituisci il segnaposto con nome o ID del container.
+
+-f: segue i nuovi log in tempo reale.
+--since 10m: limita agli ultimi dieci minuti.
+--timestamps: mostra timestamp.
+
+I log possono contenere dati sensibili o token stampati dall'applicazione."""
+example = "podman logs --tail 100 web"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Ispeziona configurazione container"
+command = "podman inspect <container>"
+description = "Mostra configurazione JSON, mount, rete e stato di un container."
+category = "Podman"
+needs_edit = true
+guide = """
+inspect è informativo ma può esporre variabili d'ambiente, percorsi host e dettagli della rete. Non condividere l'output completo senza controllarlo.
+
+Per estrarre un singolo campo usa --format, ad esempio '{{.State.Status}}'."""
+example = "podman inspect --format '{{.State.Status}}' web"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Apri una shell nel container"
+command = "podman exec -it <container> sh"
+description = "Avvia una shell interattiva dentro un container in esecuzione."
+category = "Podman"
+needs_edit = true
+guide = """
+exec avvia un processo nel container, non sull'host.
+
+-i mantiene stdin aperto; -t alloca un terminale.
+Sostituisci sh con bash se presente nell'immagine.
+
+Le modifiche fatte dentro il container possono andare perse quando viene ricreato; non usare la shell per cambiare file host montati senza aver verificato i mount."""
+example = "podman exec -it web sh"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Versione Podman"
+command = "podman version"
+description = "Mostra versioni di client, server e API."
+category = "Podman"
+needs_edit = false
+guide = """
+Podman potrebbe non essere installato. Mostra il client e, quando contattabile, le informazioni del runtime.
+
+--format json produce output strutturato. A differenza di Docker, Podman non ha un daemon centrale: il servizio API è opzionale."""
+example = "podman version"
+risk = "safe"
+distros = ["ubuntu-debian", "fedora-nobara", "bazzite", "arch", "opensuse", "alpine", "other"]
+
+[[command]]
+title = "Informazioni Podman"
+command = "podman info"
+description = "Mostra configurazione runtime, storage e registri."
+category = "Podman"
+needs_edit = false
+guide = """
+Riepiloga versione, storage, registri e impostazioni di sicurezza. In modalità rootless mostra lo storage dell'utente; con sudo podman info quello rootful.
+
+--format json produce output strutturato."""
+example = "podman info"
+risk = "safe"
+distros = ["ubuntu-debian", "fedora-nobara", "bazzite", "arch", "opensuse", "alpine", "other"]
+
+[[command]]
+title = "Cronologia immagine Podman"
+command = "podman image history <immagine>"
+description = "Mostra i livelli e i comandi che compongono un'immagine."
+category = "Podman"
+needs_edit = true
+guide = """
+Mostra i livelli in ordine inverso, con dimensione e comando di creazione. --no-trunc evita di abbreviare gli ID.
+
+Sostituisci il segnaposto con nome o ID dell'immagine."""
+example = "podman image history nginx:1.27"
+risk = "safe"
+distros = ["ubuntu-debian", "fedora-nobara", "bazzite", "arch", "opensuse", "alpine", "other"]
+
+[[command]]
+title = "Uso disco Podman"
+command = "podman system df -v"
+description = "Mostra spazio occupato da immagini, container e volumi."
+category = "Podman"
+needs_edit = false
+guide = """
+Riepiloga lo spazio usato e recuperabile. -v elenca i dettagli per immagini, container, volumi e cache di build; senza -v mostra solo i totali.
+
+È informativo: non elimina nulla."""
+example = "podman system df -v"
+risk = "safe"
+distros = ["ubuntu-debian", "fedora-nobara", "bazzite", "arch", "opensuse", "alpine", "other"]
+
+[[command]]
+title = "Eventi Podman"
+command = "podman events --since 10m"
+description = "Mostra gli eventi del runtime degli ultimi 10 minuti."
+category = "Podman"
+needs_edit = false
+guide = """
+Elenca eventi come create, start, stop e rm. --since 10m limita agli ultimi dieci minuti; --stream segue nuovi eventi finché non viene interrotto con Ctrl+C.
+
+--filter event=start restringe per tipo."""
+example = "podman events --since 10m"
+risk = "safe"
+distros = ["ubuntu-debian", "fedora-nobara", "bazzite", "arch", "opensuse", "alpine", "other"]
+
+[[command]]
+title = "Scarica immagine Podman"
+command = "podman pull <immagine>:<tag>"
+description = "Scarica un'immagine da un registry."
+category = "Podman"
+needs_edit = true
+guide = """
+Sostituisci immagine e tag; un tag non immutabile può cambiare nel tempo. Un digest identifica il contenuto in modo più preciso.
+
+Scarica solo immagini attendibili: non vengono avviate da pull, ma occupano spazio."""
+example = "podman pull nginx:1.27"
+risk = "caution"
+distros = ["ubuntu-debian", "fedora-nobara", "bazzite", "arch", "opensuse", "alpine", "other"]
+
+[[command]]
+title = "Avvia nuovo container Podman"
+command = "podman run --name <nome> -d -p <porta_host>:<porta_container> <immagine>:<tag>"
+description = "Crea e avvia un nuovo container."
+category = "Podman"
+needs_edit = true
+guide = """
+Sostituisci i segnaposto. -d esegue in background; --name assegna un nome; -p pubblica una porta, normalmente su tutte le interfacce. Per limitarla al computer usa -p 127.0.0.1:8080:80.
+
+--rm elimina il container quando termina, -v monta dati. Un'immagine può eseguire codice e i mount possono modificare file host: usa immagini attendibili e controlla porte e permessi."""
+example = "podman run --name web -d -p 127.0.0.1:8080:80 nginx:1.27"
+risk = "caution"
+distros = ["ubuntu-debian", "fedora-nobara", "bazzite", "arch", "opensuse", "alpine", "other"]
+
+[[command]]
+title = "Avvia container Podman esistente"
+command = "podman start <container>"
+description = "Avvia un container creato in precedenza."
+category = "Podman"
+needs_edit = true
+guide = "Indica nome o ID, verificando prima la configurazione con podman inspect. -a segue l'output; -i mantiene stdin aperto. Avviare un container può attivare servizi e porte pubblicate."
+example = "podman start web"
+risk = "caution"
+distros = ["ubuntu-debian", "fedora-nobara", "bazzite", "arch", "opensuse", "alpine", "other"]
+
+[[command]]
+title = "Ferma container Podman"
+command = "podman stop <container>"
+description = "Arresta un container in modo controllato."
+category = "Podman"
+needs_edit = true
+guide = "Invia il segnale di arresto configurato e, dopo il tempo di attesa, termina il processo. --timeout SECONDI cambia l'attesa. Fermare un servizio può interrompere utenti o applicazioni."
+example = "podman stop --timeout 30 web"
+risk = "caution"
+distros = ["ubuntu-debian", "fedora-nobara", "bazzite", "arch", "opensuse", "alpine", "other"]
+
+[[command]]
+title = "Riavvia container Podman"
+command = "podman restart <container>"
+description = "Riavvia un container esistente."
+category = "Podman"
+needs_edit = true
+guide = "Il riavvio interrompe temporaneamente il servizio e non ricrea il container né aggiorna l'immagine. --timeout SECONDI regola l'attesa prima della terminazione forzata."
+example = "podman restart web"
+risk = "caution"
+distros = ["ubuntu-debian", "fedora-nobara", "bazzite", "arch", "opensuse", "alpine", "other"]
+
+[[command]]
+title = "Rimuovi container Podman"
+command = "podman rm <container>"
+description = "Elimina un container arrestato."
+category = "Podman"
+needs_edit = true
+guide = """
+ATTENZIONE: elimina il container e le modifiche nel suo filesystem scrivibile. I volumi nominati non vengono eliminati per impostazione predefinita; -f forza la rimozione di un container attivo.
+
+Controlla prima mount e dati con podman inspect."""
+example = "podman rm web"
+risk = "dangerous"
+distros = ["ubuntu-debian", "fedora-nobara", "bazzite", "arch", "opensuse", "alpine", "other"]
+
+[[command]]
+title = "Processi container Podman"
+command = "podman top <container>"
+description = "Mostra i processi in esecuzione nel container."
+category = "Podman"
+needs_edit = true
+guide = "Il container deve essere in esecuzione. Mostra i processi dal punto di vista del runtime; per una vista delle risorse usa podman stats."
+example = "podman top web"
+risk = "safe"
+distros = ["ubuntu-debian", "fedora-nobara", "bazzite", "arch", "opensuse", "alpine", "other"]
+
+[[command]]
+title = "Copia file verso/da un container"
+command = "podman cp <container>:<percorso_container> <destinazione>"
+description = "Copia file o directory tra host e container."
+category = "Podman"
+needs_edit = true
+guide = """
+Sostituisci il percorso interno dopo i due punti. Per copiare dall'host verso il container inverti gli argomenti: podman cp <origine> <container>:<destinazione>.
+
+La copia può sovrascrivere file nella destinazione."""
+example = "podman cp web:/var/log/nginx/access.log ./access.log"
+risk = "caution"
+distros = ["ubuntu-debian", "fedora-nobara", "bazzite", "arch", "opensuse", "alpine", "other"]
+
+[[command]]
+title = "Modifiche filesystem container"
+command = "podman diff <container>"
+description = "Mostra le modifiche ai file rispetto all'immagine base."
+category = "Podman"
+needs_edit = true
+guide = "Elenca file aggiunti (A), modificati (C) o eliminati (D) nel livello scrivibile del container. È utile prima di rimuovere un container che potrebbe contenere modifiche."
+example = "podman diff web"
+risk = "safe"
+distros = ["ubuntu-debian", "fedora-nobara", "bazzite", "arch", "opensuse", "alpine", "other"]
+
+[[command]]
+title = "Costruisci immagine Podman"
+command = "podman build -t <nome>:<tag> <contesto>"
+description = "Crea un'immagine da un Containerfile o Dockerfile."
+category = "Podman"
+needs_edit = true
+guide = """
+Sostituisci contesto con la directory dei file. -t assegna nome e tag. Podman cerca un Containerfile e, se assente, un Dockerfile.
+
+--no-cache evita la cache; un Containerfile può eseguire comandi arbitrari: controlla i file prima di costruire."""
+example = "podman build -t app:1.0 ."
+risk = "caution"
+distros = ["ubuntu-debian", "fedora-nobara", "bazzite", "arch", "opensuse", "alpine", "other"]
+
+[[command]]
+title = "Rinomina immagine Podman"
+command = "podman tag <immagine_origine> <immagine_destinazione>:<tag>"
+description = "Aggiunge un nuovo nome o tag a un'immagine."
+category = "Podman"
+needs_edit = true
+guide = "Crea un alias senza copiare i dati: origine e destinazione condividono i livelli. Sostituisci i segnaposto con i nomi esatti."
+example = "podman tag app:1.0 registry.example.com/app:1.0"
+risk = "safe"
+distros = ["ubuntu-debian", "fedora-nobara", "bazzite", "arch", "opensuse", "alpine", "other"]
+
+[[command]]
+title = "Pubblica immagine Podman"
+command = "podman push <immagine>:<tag>"
+description = "Carica un'immagine su un registry remoto."
+category = "Podman"
+needs_edit = true
+guide = """
+Carica l'immagine indicata sul registry specificato nel nome, eventualmente dopo podman login. Devi avere i permessi di scrittura sul repository.
+
+Il trasferimento può esporre dati se il registry non usa TLS."""
+example = "podman push registry.example.com/app:1.0"
+risk = "caution"
+distros = ["ubuntu-debian", "fedora-nobara", "bazzite", "arch", "opensuse", "alpine", "other"]
+
+[[command]]
+title = "Accesso a un registry"
+command = "podman login <registry>"
+description = "Autentica verso un registry remoto."
+category = "Podman"
+needs_edit = true
+guide = """
+Salva le credenziali per il registry indicato nella configurazione auth. Usa un token o una password dedicata e non una password personale.
+
+podman logout <registry> rimuove l'autenticazione salvata."""
+example = "podman login registry.example.com"
+risk = "caution"
+distros = ["ubuntu-debian", "fedora-nobara", "bazzite", "arch", "opensuse", "alpine", "other"]
+
+[[command]]
+title = "Rimuovi immagine Podman"
+command = "podman image rm <immagine>"
+description = "Elimina una o più immagini locali."
+category = "Podman"
+needs_edit = true
+guide = """
+ATTENZIONE: non è possibile rimuovere un'immagine usata da container esistenti; ferma e rimuovi prima i container. -f forza la rimozione, anche se più tag puntano alla stessa immagine.
+
+Controlla prima con podman images."""
+example = "podman image rm nginx:1.27"
+risk = "dangerous"
+distros = ["ubuntu-debian", "fedora-nobara", "bazzite", "arch", "opensuse", "alpine", "other"]
+
+[[command]]
+title = "Esporta immagine Podman"
+command = "podman save -o <file.tar> <immagine>:<tag>"
+description = "Salva un'immagine in un archivio tar locale."
+category = "Podman"
+needs_edit = true
+guide = """
+Esporta immagine e livelli in un archivio tar trasportabile. L'archivio può essere grande.
+
+--format docker-archive produce un archivio compatibile con altri strumenti."""
+example = "podman save -o nginx.tar nginx:1.27"
+risk = "safe"
+distros = ["ubuntu-debian", "fedora-nobara", "bazzite", "arch", "opensuse", "alpine", "other"]
+
+[[command]]
+title = "Importa immagine Podman"
+command = "podman load -i <file.tar>"
+description = "Carica un'immagine da un archivio tar."
+category = "Podman"
+needs_edit = true
+guide = "Importa un'immagine esportata in precedenza. L'archivio deve essere stato creato con podman save o docker save. Verifica la provenienza del file prima di importarlo."
+example = "podman load -i nginx.tar"
+risk = "safe"
+distros = ["ubuntu-debian", "fedora-nobara", "bazzite", "arch", "opensuse", "alpine", "other"]
+
+[[command]]
+title = "Elenco volumi Podman"
+command = "podman volume ls"
+description = "Elenca i volumi locali."
+category = "Podman"
+needs_edit = false
+guide = "Mostra nome, driver e punto di montaggio dei volumi. --filter dangling=true elenca i volumi non usati da container."
+example = "podman volume ls"
+risk = "safe"
+distros = ["ubuntu-debian", "fedora-nobara", "bazzite", "arch", "opensuse", "alpine", "other"]
+
+[[command]]
+title = "Ispeziona volume Podman"
+command = "podman volume inspect <volume>"
+description = "Mostra dettagli e punto di montaggio di un volume."
+category = "Podman"
+needs_edit = true
+guide = "Mostra driver, opzioni e mountpoint. Con --format puoi estrarre un singolo campo, ad esempio il percorso di montaggio."
+example = "podman volume inspect dati"
+risk = "safe"
+distros = ["ubuntu-debian", "fedora-nobara", "bazzite", "arch", "opensuse", "alpine", "other"]
+
+[[command]]
+title = "Crea volume Podman"
+command = "podman volume create <volume>"
+description = "Crea un volume nominato per i dati persistenti."
+category = "Podman"
+needs_edit = true
+guide = "Crea un volume gestito dal runtime, utile per conservare dati al di fuori del ciclo di vita del container. Il nome è un segnaposto da sostituire."
+example = "podman volume create dati"
+risk = "safe"
+distros = ["ubuntu-debian", "fedora-nobara", "bazzite", "arch", "opensuse", "alpine", "other"]
+
+[[command]]
+title = "Rimuovi volume Podman"
+command = "podman volume rm <volume>"
+description = "Elimina uno o più volumi locali."
+category = "Podman"
+needs_edit = true
+guide = """
+ATTENZIONE: elimina i dati nel volume; la rimozione fallisce se il volume è in uso. Verifica prima i dati e i backup con podman volume ls e podman volume inspect.
+
+-f forza la rimozione."""
+example = "podman volume rm dati"
+risk = "dangerous"
+distros = ["ubuntu-debian", "fedora-nobara", "bazzite", "arch", "opensuse", "alpine", "other"]
+
+[[command]]
+title = "Elenco reti Podman"
+command = "podman network ls"
+description = "Elenca le reti disponibili."
+category = "Podman"
+needs_edit = false
+guide = "Mostra nome, driver e plugin delle reti. In modalità rootless la rete predefinita usa slirp4netns o pasta."
+example = "podman network ls"
+risk = "safe"
+distros = ["ubuntu-debian", "fedora-nobara", "bazzite", "arch", "opensuse", "alpine", "other"]
+
+[[command]]
+title = "Ispeziona rete Podman"
+command = "podman network inspect <rete>"
+description = "Mostra configurazione e contenitori collegati."
+category = "Podman"
+needs_edit = true
+guide = "Mostra subnets, gateway e contenitori collegati. Con --format puoi estrarre un singolo campo, ad esempio subnets o containers."
+example = "podman network inspect podman"
+risk = "safe"
+distros = ["ubuntu-debian", "fedora-nobara", "bazzite", "arch", "opensuse", "alpine", "other"]
+
+[[command]]
+title = "Crea rete Podman"
+command = "podman network create <rete>"
+description = "Crea una rete per i container."
+category = "Podman"
+needs_edit = true
+guide = "Crea una rete locale. --subnet 10.89.0.0/24 definisce la sottorete; --dns imposta i server DNS."
+example = "podman network create mynet"
+risk = "safe"
+distros = ["ubuntu-debian", "fedora-nobara", "bazzite", "arch", "opensuse", "alpine", "other"]
+
+[[command]]
+title = "Rimuovi rete Podman"
+command = "podman network rm <rete>"
+description = "Elimina una rete locale."
+category = "Podman"
+needs_edit = true
+guide = """
+ATTENZIONE: la rete non può essere rimossa se ha container collegati. Verifica con podman network inspect prima di procedere.
+
+-f forza la rimozione."""
+example = "podman network rm mynet"
+risk = "dangerous"
+distros = ["ubuntu-debian", "fedora-nobara", "bazzite", "arch", "opensuse", "alpine", "other"]
+
+[[command]]
+title = "Collega container a rete"
+command = "podman network connect <rete> <container>"
+description = "Collega un container a una rete esistente."
+category = "Podman"
+needs_edit = true
+guide = "Il container deve essere in esecuzione o creato. Sostituisci rete e container con i nomi esatti. --alias assegna un nome di rete alternativo."
+example = "podman network connect mynet web"
+risk = "caution"
+distros = ["ubuntu-debian", "fedora-nobara", "bazzite", "arch", "opensuse", "alpine", "other"]
+
+[[command]]
+title = "Scollega container dalla rete"
+command = "podman network disconnect <rete> <container>"
+description = "Scollega un container da una rete."
+category = "Podman"
+needs_edit = true
+guide = "Rimuove il container dalla rete indicata. Sostituisci rete e container con i nomi esatti; --force interrompe l'operazione anche con errori."
+example = "podman network disconnect mynet web"
+risk = "caution"
+distros = ["ubuntu-debian", "fedora-nobara", "bazzite", "arch", "opensuse", "alpine", "other"]
+
+[[command]]
+title = "Avvia servizi Compose Podman"
+command = "podman compose up -d"
+description = "Crea e avvia i servizi definiti nel compose."
+category = "Podman"
+needs_edit = true
+guide = """
+Esegue i servizi definiti in un file compose (compose.yaml o docker-compose.yml) tramite podman-compose. -d avvia in background.
+
+Il comando podman compose delega a podman-compose o docker-compose: verifica che sia installato. Eseguilo nella directory del file compose."""
+example = "podman compose up -d"
+risk = "caution"
+distros = ["ubuntu-debian", "fedora-nobara", "bazzite", "arch", "opensuse", "alpine", "other"]
+
+[[command]]
+title = "Stato servizi Compose Podman"
+command = "podman compose ps"
+description = "Elenca lo stato dei servizi compose."
+category = "Podman"
+needs_edit = false
+guide = "Mostra i container gestiti dal file compose. Richiede podman-compose o docker-compose; eseguilo nella directory del progetto."
+example = "podman compose ps"
+risk = "safe"
+distros = ["ubuntu-debian", "fedora-nobara", "bazzite", "arch", "opensuse", "alpine", "other"]
+
+[[command]]
+title = "Arresta servizi Compose Podman"
+command = "podman compose down"
+description = "Ferma e rimuove i servizi compose."
+category = "Podman"
+needs_edit = true
+guide = """
+ATTENZIONE: ferma e rimuove container e reti creati da up. Non rimuove i volumi nominati per impostazione predefinita; --volumes elimina anche i volumi.
+
+Richiede podman-compose o docker-compose."""
+example = "podman compose down"
+risk = "dangerous"
+distros = ["ubuntu-debian", "fedora-nobara", "bazzite", "arch", "opensuse", "alpine", "other"]
+
+[[command]]
+title = "Log servizi Compose Podman"
+command = "podman compose logs --tail 100 <servizio>"
+description = "Mostra i log di un servizio compose."
+category = "Podman"
+needs_edit = true
+guide = "Mostra le ultime 100 righe del servizio indicato; ometti il nome per tutti i servizi. -f segue i nuovi messaggi. Richiede podman-compose o docker-compose."
+example = "podman compose logs --tail 100 web"
+risk = "safe"
+distros = ["ubuntu-debian", "fedora-nobara", "bazzite", "arch", "opensuse", "alpine", "other"]
+
+[[command]]
+title = "Shell in servizio Compose Podman"
+command = "podman compose exec <servizio> sh"
+description = "Apre una shell in un servizio compose."
+category = "Podman"
+needs_edit = true
+guide = "Avvia una shell nel container del servizio indicato; sostituisci sh con bash se presente. Richiede podman-compose o docker-compose."
+example = "podman compose exec web sh"
+risk = "caution"
+distros = ["ubuntu-debian", "fedora-nobara", "bazzite", "arch", "opensuse", "alpine", "other"]
+
+[[command]]
+title = "Pulizia sistema Podman"
+command = "podman system prune"
+description = "Rimuove risorse Podman inutilizzate."
+category = "Podman"
+needs_edit = true
+guide = """
+ATTENZIONE: rimuove container arrestati, reti non utilizzate e immagini inutilizzate. -a include tutte le immagini non usate, --volumes include anche i volumi anonimi. Il CLI chiede conferma; -f la salta.
+
+Prima controlla podman system df -v."""
+example = "podman system prune"
+risk = "dangerous"
+distros = ["ubuntu-debian", "fedora-nobara", "bazzite", "arch", "opensuse", "alpine", "other"]
+
+[[command]]
+title = "Pulizia immagini Podman"
+command = "podman image prune"
+description = "Rimuove immagini dangling inutilizzate."
+category = "Podman"
+needs_edit = true
+guide = """
+ATTENZIONE: rimuove immagini dangling non associate a container. -a include tutte le immagini non usate, anche con tag. Controlla podman images prima; -f salta la conferma."""
+example = "podman image prune"
+risk = "dangerous"
+distros = ["ubuntu-debian", "fedora-nobara", "bazzite", "arch", "opensuse", "alpine", "other"]
+
+[[command]]
+title = "Pulizia container Podman"
+command = "podman container prune"
+description = "Rimuove tutti i container arrestati."
+category = "Podman"
+needs_edit = true
+guide = """
+ATTENZIONE: elimina i container arrestati e il loro livello scrivibile. Controlla podman ps -a prima; -f salta la conferma. --filter until=24h limita in base all'età di creazione."""
+example = "podman container prune --filter until=24h"
+risk = "dangerous"
+distros = ["ubuntu-debian", "fedora-nobara", "bazzite", "arch", "opensuse", "alpine", "other"]
+
+[[command]]
+title = "Pulizia volumi Podman"
+command = "podman volume prune"
+description = "Rimuove volumi anonimi non utilizzati."
+category = "Podman"
+needs_edit = true
+guide = """
+ATTENZIONE: elimina volumi anonimi non usati e i loro dati. Verifica podman volume ls e i backup. --filter label=key=value limita per etichetta; -f salta la conferma."""
+example = "podman volume prune"
+risk = "dangerous"
+distros = ["ubuntu-debian", "fedora-nobara", "bazzite", "arch", "opensuse", "alpine", "other"]
+
+[[command]]
+title = "Pulizia reti Podman"
+command = "podman network prune"
+description = "Rimuove reti non utilizzate."
+category = "Podman"
+needs_edit = true
+guide = """
+ATTENZIONE: elimina reti non usate da container. Verifica podman network ls prima. --filter label=key=value limita per etichetta; -f salta la conferma."""
+example = "podman network prune"
+risk = "dangerous"
+distros = ["ubuntu-debian", "fedora-nobara", "bazzite", "arch", "opensuse", "alpine", "other"]
+
+[[command]]
+title = "Estrai campo da un file"
+command = "awk -F: '{print $1}' /etc/passwd"
+description = "Stampa il primo campo separato da due punti per ogni riga."
+category = "Testo e pipeline"
+needs_edit = false
+guide = """
+awk elabora record e campi.
+
+-F SEPARATORE: definisce il separatore.
+$1, $2: primo e secondo campo.
+NR: numero della riga.
+
+Le graffe sono il programma awk; le virgolette singole impediscono alla shell di espandere $1 prima di awk."""
+example = "awk -F: '{print $1}' /etc/passwd"
+risk = "caution"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Seleziona colonne con cut"
+command = "cut -d: -f1,6 /etc/passwd"
+description = "Estrae i campi 1 e 6 separati da due punti."
+category = "Testo e pipeline"
+needs_edit = false
+guide = """
+cut lavora su delimitatori semplici, non su CSV con virgolette.
+
+-d CARATTERE: separatore.
+-f ELENCO: campi richiesti.
+-c INTERVALLO: posizioni carattere.
+
+Per analisi più articolate usa awk; per JSON usa jq."""
+example = "cut -d: -f1,6 /etc/passwd"
+risk = "caution"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Raggruppa valori ripetuti"
+command = "sort <file> | uniq -c | sort -nr"
+description = "Conta righe duplicate e ordina il risultato dal conteggio più alto."
+category = "Testo e pipeline"
+needs_edit = true
+guide = """
+uniq confronta solo righe adiacenti: per questo la pipeline inizia con sort.
+
+uniq -c: prefissa il conteggio.
+sort -n: ordinamento numerico.
+sort -r: ordine inverso.
+sort -h: confronta suffissi di dimensione leggibili.
+
+Per distinguere maiuscole/minuscole aggiungi sort -f e uniq -i."""
+example = "sort access.log | uniq -c | sort -nr | head"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Cerca errori con find e xargs"
+command = "find /var/log -type f -name '*.log' -print0 | xargs -0 -r grep -nH 'ERROR'"
+description = "Cerca ERROR nei file .log gestendo correttamente nomi con spazi."
+category = "Testo e pipeline"
+needs_edit = false
+guide = """
+La pipeline evita di passare tutti i nomi come testo separato da spazi.
+
+-print0 e -0 usano il byte NUL come separatore.
+-r evita di lanciare grep se find non restituisce file (GNU xargs).
+-n mostra la riga; -H il nome del file.
+
+L'accesso a /var/log può essere limitato; restringi il percorso e usa sudo solo se necessario."""
+example = "find ~/Documenti -type f -name '*.log' -print0 | xargs -0 -r grep -nH 'ERROR'"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Interroga JSON con jq"
+command = "jq '.[] | {name, state}' <file.json>"
+description = "Seleziona nome e stato da ogni elemento di un array JSON."
+category = "Testo e pipeline"
+needs_edit = true
+guide = """
+jq è un processore JSON opzionale.
+
+-r: stampa stringhe senza virgolette JSON.
+-c: output compatto.
+-e: codice di uscita diverso da zero se il risultato è false/null o non viene prodotto.
+
+'.[]' attraversa un array; '.campo' seleziona un campo. Verifica la struttura del JSON prima di adattare il filtro."""
+example = "jq '.[] | {name, state}' services.json"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Installa Docker"
+command = "sudo apt install docker.io"
+description = "Installa Docker dai repository Ubuntu o Debian."
+category = "Docker"
+needs_edit = true
+guide = """
+Installa il pacchetto docker.io della distribuzione, che può avere una versione diversa da Docker CE. Aggiorna prima gli indici con sudo apt update e controlla le eventuali sostituzioni proposte da APT.
+
+Compose è separato: il nome e la disponibilità del plugin cambiano in base alla versione; verifica nei repository della tua distribuzione e controlla con docker compose version. Per Docker CE consulta la guida ufficiale per la tua versione di Ubuntu o Debian: richiede la configurazione di un repository esterno e la verifica di eventuali conflitti.
+
+Per avviare il servizio su sistemi systemd usa sudo systemctl enable --now docker dopo averne valutato gli effetti. L'accesso al daemon rootful o al gruppo docker equivale a privilegi amministrativi."""
+example = "sudo apt install docker.io"
+risk = "caution"
+distros = ["ubuntu-debian"]
+
+[[command]]
+title = "Installa Docker"
+command = "sudo dnf install moby-engine docker-cli"
+description = "Installa Moby e il client dai repository Fedora."
+category = "Docker"
+needs_edit = true
+guide = """
+Installa Moby Engine e Docker CLI dai repository configurati di Fedora/Nobara, senza aggiungere quello di Docker CE. Controlla il riepilogo di DNF e gli eventuali conflitti prima di confermare.
+
+Compose è separato: verifica il nome del pacchetto disponibile nella tua versione e prova docker compose version. Docker CE richiede invece il repository ufficiale Docker e può entrare in conflitto con Moby: segui la documentazione Docker per Fedora e non rimuovere pacchetti alla cieca.
+
+Per avviare il servizio usa sudo systemctl enable --now docker, se desiderato. L'accesso al daemon rootful o al gruppo docker equivale a privilegi amministrativi."""
+example = "sudo dnf install moby-engine docker-cli"
+risk = "caution"
+distros = ["fedora-nobara"]
+
+[[command]]
+title = "Installazione Docker su Bazzite"
+command = "command -v docker"
+description = "Verifica il client prima di scegliere come installare Docker."
+category = "Docker"
+needs_edit = false
+guide = """
+Bazzite è un sistema atomico: non usare dnf per modificare l'host e non installare alla cieca pacchetti pensati per Fedora tradizionale. Questo comando verifica solo se un eseguibile docker è nel PATH; non installa Docker e non garantisce che il daemon sia disponibile.
+
+Bazzite offre strumenti per container come Podman: valuta se soddisfano il tuo caso. Installare il solo client in Distrobox non installa un daemon sull'host e Podman non è identico a Docker. Se ti serve Docker Engine, verifica la procedura supportata dalla tua versione di Bazzite e le conseguenze sul sistema atomico prima di modificarlo."""
+example = "command -v docker"
+risk = "safe"
+distros = ["bazzite"]
+
+[[command]]
+title = "Installa Docker"
+command = "sudo pacman -S docker docker-compose"
+description = "Installa Docker e Compose dai repository Arch."
+category = "Docker"
+needs_edit = true
+guide = """
+Installa i pacchetti docker e docker-compose dai repository abilitati. Su Arch aggiorna il sistema con sudo pacman -Syu prima di installare pacchetti: gli aggiornamenti parziali non sono supportati.
+
+Verifica il plugin con docker compose version. Se desideri avviare il servizio usa sudo systemctl enable --now docker. L'accesso al daemon rootful o al gruppo docker equivale a privilegi amministrativi."""
+example = "sudo pacman -S docker docker-compose"
+risk = "safe"
+distros = ["arch"]
+
+[[command]]
+title = "Installa Docker"
+command = "sudo zypper install docker docker-compose"
+description = "Installa Docker e Compose dai repository openSUSE."
+category = "Docker"
+needs_edit = true
+guide = """
+Installa i pacchetti docker e docker-compose dai repository configurati. Disponibilità e versione di Compose dipendono dalla release e dai repository: verifica il plugin con docker compose version.
+
+Controlla il riepilogo di zypper prima di confermare. Per avviare il servizio usa sudo systemctl enable --now docker, se desiderato. L'accesso al daemon rootful o al gruppo docker equivale a privilegi amministrativi."""
+example = "sudo zypper install docker docker-compose"
+risk = "caution"
+distros = ["opensuse"]
+
+[[command]]
+title = "Installa Docker"
+command = "sudo apk add docker docker-cli-compose"
+description = "Installa Docker e il plugin Compose su Alpine."
+category = "Docker"
+needs_edit = true
+guide = """
+I pacchetti docker e docker-cli-compose sono nel repository community: controlla che sia abilitato per la tua release. Il plugin Compose è disponibile da Alpine 3.15.
+
+Alpine usa OpenRC: per avviare e abilitare il servizio, se desiderato, usa sudo rc-service docker start e sudo rc-update add docker default. L'accesso al daemon rootful o al gruppo docker equivale a privilegi amministrativi."""
+example = "sudo apk add docker docker-cli-compose"
+risk = "safe"
+distros = ["alpine"]
+
+[[command]]
+title = "Installazione Docker"
+command = "command -v docker"
+description = "Verifica se il client Docker è presente nel PATH."
+category = "Docker"
+needs_edit = false
+guide = """
+Questo comando verifica solo la presenza dell'eseguibile, non installa Docker e non controlla il daemon. Per installarlo consulta la documentazione Docker e quella della tua distribuzione: pacchetti, repository e servizi dipendono dal sistema e dalla versione.
+
+Verifica anche il plugin con docker compose version. L'accesso al daemon rootful o al gruppo docker equivale a privilegi amministrativi."""
+example = "command -v docker"
+risk = "safe"
+distros = ["other"]
+
+[[command]]
+title = "Versione Docker"
+command = "docker version"
+description = "Mostra le versioni del client e del server Docker."
+category = "Docker"
+needs_edit = false
+guide = """
+Docker Engine e il client potrebbero non essere installati; il server deve essere raggiungibile. Il contesto selezionato può puntare a un altro host.
+
+VARIANTI
+docker --version: mostra solo la versione del client.
+docker compose version: verifica il plugin Compose.
+docker help: elenca i comandi disponibili nella versione installata.
+
+L'accesso al daemon Docker rootful, anche tramite il gruppo docker, equivale di fatto a privilegi amministrativi sull'host. Non attivarlo senza valutarne le conseguenze."""
+example = "docker version"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Informazioni Docker"
+command = "docker info"
+description = "Mostra stato, risorse e configurazione del daemon."
+category = "Docker"
+needs_edit = false
+guide = """
+Mostra driver di storage, numero di container e immagini, plugin e altre informazioni del daemon selezionato.
+
+--format '{{.ServerVersion}}' estrae un campo. L'output può contenere nomi host, percorsi e dettagli di rete: controllalo prima di condividerlo."""
+example = "docker info --format '{{.ServerVersion}}'"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Contesti Docker"
+command = "docker context ls"
+description = "Elenca endpoint Docker locali e remoti."
+category = "Docker"
+needs_edit = false
+guide = """
+L'asterisco indica il contesto attivo. Un contesto può puntare a un daemon remoto: controllalo prima di avviare o eliminare risorse.
+
+'docker context inspect NOME' mostra la configurazione; DOCKER_HOST e DOCKER_CONTEXT possono influenzare l'endpoint usato."""
+example = "docker context ls"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Container Docker"
+command = "docker ps -a"
+description = "Elenca container attivi e arrestati."
+category = "Docker"
+needs_edit = false
+guide = """
+-a include i container arrestati; -q stampa solo gli ID; --filter status=running limita agli attivi; --no-trunc mostra i valori completi.
+
+La lista riguarda il daemon e il contesto selezionati, non necessariamente l'host locale."""
+example = "docker ps -a --filter status=exited"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Immagini Docker"
+command = "docker image ls"
+description = "Elenca le immagini presenti nel daemon."
+category = "Docker"
+needs_edit = false
+guide = "-a include immagini intermedie; --digests mostra i digest; --filter dangling=true mostra immagini senza tag. Questo comando non rimuove nulla."
+example = "docker image ls --digests"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Cronologia immagine"
+command = "docker image history <immagine>"
+description = "Mostra i layer e la cronologia di un'immagine."
+category = "Docker"
+needs_edit = true
+guide = "--no-trunc mostra istruzioni complete; --human=false stampa dimensioni in byte. Le istruzioni possono esporre dati inseriti erroneamente durante la build."
+example = "docker image history nginx:1.27"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Uso disco Docker"
+command = "docker system df -v"
+description = "Mostra lo spazio usato da immagini, container e volumi."
+category = "Docker"
+needs_edit = false
+guide = """
+-v mostra i dettagli per singola risorsa. I valori di spazio recuperabile sono stime, non una garanzia che sia opportuno eliminare quelle risorse.
+
+Prima di qualsiasi prune verifica container arrestati, immagini e volumi."""
+example = "docker system df -v"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Statistiche Docker"
+command = "docker stats --no-stream"
+description = "Mostra CPU, memoria, rete e I/O dei container."
+category = "Docker"
+needs_edit = false
+guide = "--no-stream stampa un solo aggiornamento; senza questa opzione la vista rimane attiva fino a Ctrl+C. Puoi aggiungere nomi o ID per limitare l'elenco."
+example = "docker stats --no-stream"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Eventi Docker"
+command = "docker events --since 10m"
+description = "Segue gli eventi recenti del daemon."
+category = "Docker"
+needs_edit = false
+guide = """
+Il comando continua a seguire gli eventi: interrompi con Ctrl+C. --since 10m parte da dieci minuti fa; --until limita l'intervallo; --filter type=container filtra il tipo.
+
+Gli eventi possono rivelare nomi e metadati dei servizi."""
+example = "docker events --since 10m --until 0s"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Scarica immagine"
+command = "docker pull <immagine>:<tag>"
+description = "Scarica un'immagine da un registry."
+category = "Docker"
+needs_edit = true
+guide = """
+Sostituisci immagine e tag; un tag non immutabile può cambiare nel tempo. --platform linux/amd64 seleziona una piattaforma; un digest identifica il contenuto in modo più preciso.
+
+Scarica solo immagini attendibili: non vengono avviate da pull, ma occupano spazio."""
+example = "docker pull nginx:1.27"
+risk = "caution"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Avvia nuovo container"
+command = "docker run --name <nome> -d -p <porta_host>:<porta_container> <immagine>:<tag>"
+description = "Crea e avvia un nuovo container."
+category = "Docker"
+needs_edit = true
+guide = """
+Sostituisci i segnaposto. -d esegue in background; --name assegna un nome; -p pubblica una porta, normalmente su tutte le interfacce. Per limitarla al computer usa -p 127.0.0.1:8080:80.
+
+--rm elimina il container quando termina; -v monta dati; -e imposta variabili. Un'immagine può eseguire codice e i mount possono modificare file host: usa immagini attendibili e controlla porte e permessi."""
+example = "docker run --name web -d -p 127.0.0.1:8080:80 nginx:1.27"
+risk = "caution"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Avvia container esistente"
+command = "docker start <container>"
+description = "Avvia un container creato in precedenza."
+category = "Docker"
+needs_edit = true
+guide = "Indica nome o ID, verificando prima il contesto e la configurazione con docker inspect. -a segue l'output e -i mantiene stdin aperto. Avviare un container può attivare servizi e porte pubblicate."
+example = "docker start web"
+risk = "caution"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Ferma container"
+command = "docker stop <container>"
+description = "Arresta un container in modo controllato."
+category = "Docker"
+needs_edit = true
+guide = "Invia il segnale di arresto configurato e, dopo il tempo di attesa, termina il processo. --timeout SECONDI cambia l'attesa. Fermare un servizio può interrompere utenti o applicazioni."
+example = "docker stop --timeout 30 web"
+risk = "caution"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Riavvia container"
+command = "docker restart <container>"
+description = "Riavvia un container esistente."
+category = "Docker"
+needs_edit = true
+guide = "Il riavvio interrompe temporaneamente il servizio e non ricrea il container né aggiorna l'immagine. --timeout SECONDI regola l'attesa prima della terminazione forzata."
+example = "docker restart web"
+risk = "caution"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Rimuovi container"
+command = "docker rm <container>"
+description = "Elimina un container arrestato."
+category = "Docker"
+needs_edit = true
+guide = """
+ATTENZIONE: elimina il container e le modifiche nel suo filesystem scrivibile. I volumi nominati non vengono eliminati per impostazione predefinita; -v rimuove anche i volumi anonimi associati. -f forza la rimozione di un container attivo.
+
+Controlla prima mount e dati con docker inspect."""
+example = "docker rm web"
+risk = "dangerous"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Log container Docker"
+command = "docker logs --tail 100 <container>"
+description = "Mostra le ultime righe di log del container."
+category = "Docker"
+needs_edit = true
+guide = """
+--tail NUMERO limita le righe; -f segue nuovi messaggi fino a Ctrl+C; --since 10m restringe l'intervallo; -t aggiunge timestamp.
+
+I log possono contenere credenziali o dati personali. La disponibilità dipende dal driver di logging."""
+example = "docker logs --tail 100 -f web"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Ispeziona container Docker"
+command = "docker inspect <container>"
+description = "Mostra configurazione e stato in JSON."
+category = "Docker"
+needs_edit = true
+guide = """
+--format '{{.State.Status}}' estrae lo stato; '{{json .Mounts}}' mostra i mount. Controlla le porte, i volumi e la configurazione prima di una modifica.
+
+L'output può contenere variabili d'ambiente sensibili: non condividerlo senza revisione."""
+example = "docker inspect --format '{{.State.Status}}' web"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Processi nel container"
+command = "docker top <container>"
+description = "Mostra i processi in esecuzione nel container."
+category = "Docker"
+needs_edit = true
+guide = "Il container deve essere in esecuzione. Mostra i processi dal punto di vista del daemon; per una vista delle risorse usa docker stats."
+example = "docker top web"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Shell nel container Docker"
+command = "docker exec -it <container> sh"
+description = "Apre una shell in un container attivo."
+category = "Docker"
+needs_edit = true
+guide = """
+-i mantiene stdin aperto; -t alloca un terminale. Alcune immagini non contengono sh o bash. Digita exit per uscire.
+
+La shell può modificare il container e i file host montati. Non confonderla con la shell dell'host."""
+example = "docker exec -it web sh"
+risk = "caution"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Copia da container"
+command = "docker cp <container>:<percorso_container> <destinazione>"
+description = "Copia un file dal container al filesystem locale."
+category = "Docker"
+needs_edit = true
+guide = "Verifica origine e destinazione: file esistenti possono essere sovrascritti. Invertendo gli argomenti puoi copiare nel container: docker cp FILE CONTAINER:PERCORSO. Il contenuto può includere dati sensibili."
+example = "docker cp web:/etc/nginx/nginx.conf ./nginx.conf"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Modifiche nel container"
+command = "docker diff <container>"
+description = "Mostra file aggiunti, modificati o eliminati nel container."
+category = "Docker"
+needs_edit = true
+guide = "A indica aggiunto, C modificato e D eliminato nel livello scrivibile. I dati nei volumi non sono elencati come modifiche del filesystem del container."
+example = "docker diff web"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Porte pubblicate"
+command = "docker port <container>"
+description = "Mostra la mappatura delle porte di un container."
+category = "Docker"
+needs_edit = true
+guide = "Controlla indirizzo e porta pubblicati sull'host. Una porta associata a 0.0.0.0 può essere raggiungibile dalla rete secondo la configurazione di sistema."
+example = "docker port web"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Crea immagine Docker"
+command = "docker build -t <nome>:<tag> <contesto>"
+description = "Costruisce un'immagine da un Dockerfile."
+category = "Docker"
+needs_edit = true
+guide = """
+-t assegna nome e tag; -f indica un Dockerfile alternativo; --no-cache ricostruisce senza riusare la cache.
+
+Il contesto viene inviato al builder: usa .dockerignore per escludere segreti e file inutili. Le istruzioni RUN eseguono codice durante la build."""
+example = "docker build -t mia-app:1.0 ."
+risk = "caution"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Tag immagine"
+command = "docker tag <immagine_origine> <immagine_destinazione>:<tag>"
+description = "Assegna un nuovo nome o tag a un'immagine locale."
+category = "Docker"
+needs_edit = true
+guide = "Il tag è un riferimento a un'immagine esistente: non crea una copia indipendente dei layer. Per inviarla a un registry, il nome deve includere il repository corretto."
+example = "docker tag mia-app:1.0 registry.example.com/team/mia-app:1.0"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Pubblica immagine"
+command = "docker push <immagine>:<tag>"
+description = "Invia un'immagine a un registry."
+category = "Docker"
+needs_edit = true
+guide = "Verifica nome del registry, repository, tag e autorizzazioni. Può rendere disponibile il contenuto ad altre persone e trasferire dati in rete. Non inserire password nei comandi o nei layer dell'immagine."
+example = "docker push registry.example.com/team/mia-app:1.0"
+risk = "caution"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Accesso al registry"
+command = "docker login <registry>"
+description = "Autentica il client Docker verso un registry."
+category = "Docker"
+needs_edit = true
+guide = "Usa il flusso interattivo proposto dal client e un registry attendibile. Non inserire password direttamente nel comando o nella cronologia della shell. Le credenziali possono essere salvate nel credential helper configurato o nel file di configurazione Docker."
+example = "docker login registry.example.com"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Rimuovi immagine"
+command = "docker image rm <immagine>"
+description = "Rimuove un tag o un'immagine locale."
+category = "Docker"
+needs_edit = true
+guide = "ATTENZIONE: la rimozione può impedire di ricreare container senza scaricare o ricostruire l'immagine. I container che la usano possono impedirne l'eliminazione; -f forza alcune rimozioni. Verifica dipendenze e tag."
+example = "docker image rm mia-app:1.0"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Salva immagine in archivio"
+command = "docker save -o <file.tar> <immagine>:<tag>"
+description = "Esporta un'immagine Docker in un archivio tar."
+category = "Docker"
+needs_edit = true
+guide = "L'archivio può essere grande e può contenere dati riservati inclusi nell'immagine. -o indica il file di destinazione, che può essere sovrascritto. Non esporta i volumi dei container."
+example = "docker save -o mia-app.tar mia-app:1.0"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Carica immagine da archivio"
+command = "docker load -i <file.tar>"
+description = "Importa immagini e tag da un archivio Docker."
+category = "Docker"
+needs_edit = true
+guide = "-i indica il file creato con docker save. Importa solo archivi attendibili e verifica tag esistenti: il caricamento può aggiornare riferimenti locali."
+example = "docker load -i mia-app.tar"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Elenco volumi Docker"
+command = "docker volume ls"
+description = "Elenca i volumi gestiti dal daemon."
+category = "Docker"
+needs_edit = false
+guide = "--filter dangling=true mostra volumi non associati a container. Non significa necessariamente che i dati siano inutili: potrebbero essere conservati per un ripristino."
+example = "docker volume ls"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Ispeziona volume Docker"
+command = "docker volume inspect <volume>"
+description = "Mostra configurazione e mountpoint di un volume."
+category = "Docker"
+needs_edit = true
+guide = "Il mountpoint è riferito all'host del daemon, che potrebbe essere remoto. Controlla driver, etichette e associazioni prima di cancellare un volume."
+example = "docker volume inspect dati-app"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Crea volume Docker"
+command = "docker volume create <volume>"
+description = "Crea un volume nominato."
+category = "Docker"
+needs_edit = true
+guide = "I volumi persistono oltre la vita dei container. --driver seleziona il driver; --label aggiunge metadati. Verifica lo storage disponibile e prevedi backup dei dati."
+example = "docker volume create dati-app"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Rimuovi volume Docker"
+command = "docker volume rm <volume>"
+description = "Elimina un volume non utilizzato."
+category = "Docker"
+needs_edit = true
+guide = "ATTENZIONE: elimina il volume e i dati contenuti, anche se non è attualmente associato a un container. Verifica il nome, controlla i backup e non usare -f come scorciatoia senza comprendere l'effetto."
+example = "docker volume rm dati-app"
+risk = "dangerous"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Elenco reti Docker"
+command = "docker network ls"
+description = "Elenca le reti disponibili nel daemon."
+category = "Docker"
+needs_edit = false
+guide = "--filter driver=bridge limita il tipo. Le reti e gli indirizzi appartengono al daemon selezionato, che può essere remoto."
+example = "docker network ls --filter driver=bridge"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Ispeziona rete Docker"
+command = "docker network inspect <rete>"
+description = "Mostra subnet e container collegati a una rete."
+category = "Docker"
+needs_edit = true
+guide = "L'output può contenere indirizzi IP, nomi e dettagli sensibili della rete. Verifica prima di condividerlo. Usa --format per selezionare campi specifici."
+example = "docker network inspect bridge"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Crea rete Docker"
+command = "docker network create <rete>"
+description = "Crea una rete per i container."
+category = "Docker"
+needs_edit = true
+guide = "--driver bridge seleziona il driver bridge; --subnet permette una subnet personalizzata. Evita intervalli in conflitto con la rete locale o VPN."
+example = "docker network create rete-app"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Rimuovi rete Docker"
+command = "docker network rm <rete>"
+description = "Rimuove una rete Docker non più usata."
+category = "Docker"
+needs_edit = true
+guide = "Controlla prima i container collegati con docker network inspect. La rimozione modifica la connettività e di norma richiede che i container siano scollegati."
+example = "docker network rm rete-app"
+risk = "dangerous"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Collega container alla rete"
+command = "docker network connect <rete> <container>"
+description = "Collega un container a una rete esistente."
+category = "Docker"
+needs_edit = true
+guide = "Modifica la connettività del container. Controlla la rete e i container con docker network inspect; --alias aggiunge un nome DNS sulla rete."
+example = "docker network connect rete-app web"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Scollega container dalla rete"
+command = "docker network disconnect <rete> <container>"
+description = "Scollega un container da una rete."
+category = "Docker"
+needs_edit = true
+guide = "ATTENZIONE: interrompe la connettività attraverso la rete scelta. Verifica prima quali servizi comunicano su questa rete e quale contesto Docker è attivo."
+example = "docker network disconnect rete-app web"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Progetti Compose"
+command = "docker compose ls"
+description = "Elenca i progetti Docker Compose conosciuti."
+category = "Docker"
+needs_edit = false
+guide = "Richiede il plugin Docker Compose, che può non essere installato insieme al client. -a include progetti non attivi. La lista dipende dal daemon e dal contesto."
+example = "docker compose ls -a"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Configurazione Compose"
+command = "docker compose config"
+description = "Valida e mostra la configurazione Compose risultante."
+category = "Docker"
+needs_edit = false
+guide = """
+Eseguilo nella directory del progetto, oppure usa -f FILE prima di config. Interpola le variabili e combina i file Compose.
+
+ATTENZIONE: l'output può contenere segreti provenienti dall'ambiente o dai file; controlla prima di condividerlo. --services mostra solo i nomi dei servizi."""
+example = "docker compose config --services"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Stato servizi Compose"
+command = "docker compose ps -a"
+description = "Mostra container e stato del progetto Compose."
+category = "Docker"
+needs_edit = false
+guide = "Eseguilo nella directory del progetto o specifica -f FILE. -a include i container arrestati. Il nome del progetto e il contesto determinano quali risorse vengono mostrate."
+example = "docker compose ps -a"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Avvia progetto Compose"
+command = "docker compose up -d"
+description = "Crea o aggiorna e avvia i servizi del progetto."
+category = "Docker"
+needs_edit = true
+guide = """
+Controlla prima directory, file, contesto e risultato di docker compose config. -d lascia i servizi in background; --build ricostruisce le immagini; --no-deps limita le dipendenze quando si specifica un servizio.
+
+Può ricreare container, pubblicare porte e modificare dati montati."""
+example = "docker compose up -d"
+risk = "caution"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Ferma progetto Compose"
+command = "docker compose stop"
+description = "Arresta i servizi senza rimuovere i container."
+category = "Docker"
+needs_edit = true
+guide = "Verifica il progetto selezionato prima di procedere. I container arrestati, le reti e i volumi restano disponibili; puoi aggiungere un nome servizio per limitarne l'effetto."
+example = "docker compose stop web"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Riavvia servizi Compose"
+command = "docker compose restart <servizio>"
+description = "Riavvia un servizio del progetto Compose."
+category = "Docker"
+needs_edit = true
+guide = "Interrompe temporaneamente il servizio. restart non applica modifiche al file Compose né ricrea il container; per aggiornare la configurazione valuta compose up dopo averla controllata."
+example = "docker compose restart web"
+risk = "caution"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Rimuovi progetto Compose"
+command = "docker compose down"
+description = "Ferma e rimuove container e reti del progetto."
+category = "Docker"
+needs_edit = true
+guide = "ATTENZIONE: interrompe i servizi e rimuove container e reti del progetto. I volumi nominati non vengono rimossi normalmente; l'opzione -v elimina anche i volumi dichiarati e quelli anonimi associati, con possibile perdita di dati. Evita -v senza backup."
+example = "docker compose down"
+risk = "caution"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Log servizi Compose"
+command = "docker compose logs --tail 100 <servizio>"
+description = "Mostra i log recenti di un servizio Compose."
+category = "Docker"
+needs_edit = true
+guide = "-f segue i log fino a Ctrl+C; --tail limita le righe; --since 10m limita l'intervallo. Senza il nome servizio mostra i log di tutti i servizi. I log possono contenere dati sensibili."
+example = "docker compose logs --tail 100 -f web"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Esegui comando Compose"
+command = "docker compose exec <servizio> sh"
+description = "Apre una shell in un servizio Compose attivo."
+category = "Docker"
+needs_edit = true
+guide = "Compose alloca normalmente un terminale interattivo; -T disabilita l'allocazione TTY. L'immagine potrebbe non contenere sh. Le modifiche possono coinvolgere dati persistenti montati."
+example = "docker compose exec web sh"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Build servizi Compose"
+command = "docker compose build <servizio>"
+description = "Costruisce l'immagine di un servizio Compose."
+category = "Docker"
+needs_edit = true
+guide = "--no-cache evita il riuso della cache; --pull controlla le immagini base. La build esegue istruzioni del Dockerfile: verifica il progetto e non includere segreti nel contesto."
+example = "docker compose build web"
+risk = "caution"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Scarica immagini Compose"
+command = "docker compose pull <servizio>"
+description = "Scarica l'immagine di un servizio Compose."
+category = "Docker"
+needs_edit = true
+guide = "Verifica directory, contesto, file Compose e registro. Il comando scarica immagini ma non riavvia i servizi. Senza nome servizio considera tutti quelli definiti dal progetto."
+example = "docker compose pull web"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Pulizia Docker"
+command = "docker system prune"
+description = "Rimuove risorse Docker inutilizzate."
+category = "Docker"
+needs_edit = true
+guide = """
+ATTENZIONE: rimuove container arrestati, reti non utilizzate, immagini dangling e cache di build inutilizzata, dopo una conferma del CLI. -a include tutte le immagini non usate da container; --volumes include anche volumi anonimi inutilizzati. Non aggiungere -f: salta la conferma.
+
+Prima controlla docker system df -v e i dati da conservare. L'operazione può interessare più progetti."""
+example = "docker system prune"
+risk = "dangerous"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Pulizia volumi Docker"
+command = "docker volume prune"
+description = "Rimuove volumi locali anonimi non utilizzati."
+category = "Docker"
+needs_edit = true
+guide = "ATTENZIONE: elimina dati persistenti nei volumi selezionati. Per impostazione predefinita elimina volumi locali anonimi non usati; --all può includere anche volumi locali nominati inutilizzati. Verifica docker volume ls e i backup. Non usare -f per mantenere la conferma del CLI."
+example = "docker volume prune"
+risk = "dangerous"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Pulizia container Docker"
+command = "docker container prune"
+description = "Rimuove tutti i container arrestati."
+category = "Docker"
+needs_edit = true
+guide = "ATTENZIONE: elimina i container arrestati e il loro livello scrivibile. Controlla prima docker ps -a e i dati da salvare. Il CLI chiede conferma; -f la salta. --filter until=24h limita in base all'età di creazione."
+example = "docker container prune --filter until=24h"
+risk = "dangerous"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Pulizia immagini Docker"
+command = "docker image prune"
+description = "Rimuove immagini dangling inutilizzate."
+category = "Docker"
+needs_edit = true
+guide = "ATTENZIONE: rimuove immagini dangling non associate a container. -a include tutte le immagini non usate da container, anche se hanno un tag. Controlla docker image ls prima di procedere; -f salta la conferma."
+example = "docker image prune"
+risk = "dangerous"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Pulizia cache build Docker"
+command = "docker builder prune"
+description = "Rimuove la cache di build inutilizzata."
+category = "Docker"
+needs_edit = true
+guide = "ATTENZIONE: la rimozione può rallentare build successive. --filter until=24h limita la cache in base all'ultima volta in cui è stata usata; -a include anche cache non dangling; -f salta la conferma."
+example = "docker builder prune --filter until=24h"
+risk = "dangerous"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Aggiorna pacchetti"
+command = "sudo apt update"
+description = "Aggiorna l'indice dei pacchetti."
+category = "Pacchetti"
+needs_edit = false
+guide = """
+Scarica gli indici dei repository APT. Non installa aggiornamenti e non modifica i pacchetti già presenti.
+
+OPZIONI
+-q: output meno verboso; -qq: quasi silenzioso.
+-o Acquire::Retries=3: imposta un'opzione di acquisizione.
+
+Dopo update puoi vedere gli aggiornamenti con 'apt list --upgradable'. Se compaiono errori di repository, risolvili prima di lanciare upgrade."""
+example = "sudo apt update"
+risk = "safe"
+distros = ["ubuntu-debian"]
+
+[[command]]
+title = "Aggiorna sistema"
+command = "sudo apt upgrade"
+description = "Installa gli aggiornamenti disponibili."
+category = "Pacchetti"
+needs_edit = false
+guide = """
+Installa aggiornamenti disponibili senza rimuovere pacchetti installati per risolvere dipendenze. APT mostra la transazione e chiede conferma.
+
+VARIANTI
+sudo apt full-upgrade: può installare o rimuovere pacchetti per completare l'aggiornamento.
+apt list --upgradable: anteprima dei pacchetti aggiornabili.
+-y: risponde automaticamente sì; evita di usarlo mentre impari o quando vuoi controllare la transazione.
+
+Dopo aggiornamenti importanti può essere richiesto un riavvio."""
+example = "sudo apt upgrade"
+risk = "caution"
+distros = ["ubuntu-debian"]
+
+[[command]]
+title = "Aggiorna dipendenze complete"
+command = "sudo apt full-upgrade"
+description = "Aggiorna il sistema consentendo ad APT di modificare la lista dei pacchetti installati."
+category = "Pacchetti"
+needs_edit = false
+guide = """
+full-upgrade risolve le dipendenze consentendo la rimozione di pacchetti quando necessario. Leggi con attenzione la lista proposta, soprattutto su sistemi desktop.
+
+Non equivale a un aggiornamento forzato: APT mostra cosa intende fare e attende conferma. Se propone rimozioni inattese, rispondi no e analizza i pacchetti coinvolti."""
+example = "sudo apt full-upgrade"
+risk = "caution"
+distros = ["ubuntu-debian"]
+
+[[command]]
+title = "Installa pacchetto"
+command = "sudo apt install <pacchetto>"
+description = "Sostituisci <pacchetto> con il nome del pacchetto."
+category = "Pacchetti"
+needs_edit = true
+guide = """
+Installa il pacchetto e le dipendenze dai repository configurati.
+
+VARIANTI
+sudo apt install NOME: installazione normale.
+sudo apt install --reinstall NOME: reinstalla un pacchetto presente.
+sudo apt install NOME=VERSIONE: richiede una versione disponibile nei repository.
+apt install ./file.deb: installa un pacchetto locale e risolve le dipendenze.
+
+Controlla la transazione prima di confermare; non installare file .deb da fonti non attendibili."""
+example = "sudo apt install --reinstall curl"
+risk = "caution"
+distros = ["ubuntu-debian"]
+
+[[command]]
+title = "Cerca pacchetto"
+command = "apt search <testo>"
+description = "Cerca un pacchetto per nome o descrizione."
+category = "Pacchetti"
+needs_edit = true
+guide = """
+Cerca nei nomi e nelle descrizioni indicizzati. Il testo può essere una parola o una parte del nome.
+
+VARIANTI
+apt show NOME: descrizione, versione e dipendenze.
+apt policy NOME: versione candidata e origine dei repository.
+apt list --installed: pacchetti installati.
+apt list --upgradable: aggiornamenti disponibili.
+
+Aggiorna prima gli indici con 'sudo apt update' se la ricerca è obsoleta."""
+example = "apt search 'text editor'"
+risk = "safe"
+distros = ["ubuntu-debian"]
+
+[[command]]
+title = "Informazioni e versioni APT"
+command = "apt policy <pacchetto>"
+description = "Mostra versioni installate/candidate e repository d'origine."
+category = "Pacchetti"
+needs_edit = true
+guide = """
+apt policy è una diagnostica di sola lettura.
+
+VARIANTI
+apt show NOME: dettagli e dipendenze.
+apt-cache depends NOME: dipendenze dichiarate.
+apt-cache rdepends NOME: pacchetti che dipendono da quello indicato.
+
+Le versioni disponibili dipendono dagli indici locali aggiornati."""
+example = "apt policy firefox"
+risk = "safe"
+distros = ["ubuntu-debian"]
+
+[[command]]
+title = "Rimuovi pacchetto APT"
+command = "sudo apt remove <pacchetto>"
+description = "Rimuove il programma lasciando normalmente le configurazioni di sistema."
+category = "Pacchetti"
+needs_edit = true
+guide = """
+APT mostra pacchetti e dipendenze che intende rimuovere e chiede conferma.
+
+remove conserva di norma i file di configurazione. purge rimuove anche la configurazione gestita dal pacchetto. I dati personali dell'utente non sono automaticamente cancellati.
+
+Controlla sempre l'elenco prima di confermare."""
+example = "sudo apt remove htop"
+risk = "caution"
+distros = ["ubuntu-debian"]
+
+[[command]]
+title = "Rimuovi pacchetto e configurazione"
+command = "sudo apt purge <pacchetto>"
+description = "Rimuove un pacchetto e i file di configurazione gestiti dal pacchetto."
+category = "Pacchetti"
+needs_edit = true
+guide = """
+purge è più completa di remove ma non cancella necessariamente dati personali in home.
+
+Dopo la rimozione, 'sudo apt autoremove --purge' può eliminare dipendenze non più usate e le loro configurazioni: controlla la lista proposta prima di confermare."""
+example = "sudo apt purge htop"
+risk = "caution"
+distros = ["ubuntu-debian"]
+
+[[command]]
+title = "Rimuovi pacchetti inutilizzati"
+command = "sudo apt autoremove"
+description = "Rimuove le dipendenze non piu' necessarie."
+category = "Pacchetti"
+needs_edit = false
+guide = """
+Rimuove dipendenze installate automaticamente che non sono più richieste.
+
+OPZIONI
+--purge: rimuove anche configurazioni del sistema gestite dai pacchetti.
+-s / --simulate: simula e mostra la transazione.
+
+Leggi l'elenco prima di confermare. Se un pacchetto utile è marcato come automatico, puoi contrassegnarlo manuale con 'sudo apt-mark manual NOME'."""
+example = "sudo apt autoremove --dry-run"
+risk = "caution"
+distros = ["ubuntu-debian"]
+
+[[command]]
+title = "Elenco aggiornamenti APT"
+command = "apt list --upgradable"
+description = "Mostra pacchetti installati per cui è disponibile una versione più recente."
+category = "Pacchetti"
+needs_edit = false
+guide = """
+Comando informativo. La lista usa gli indici APT scaricati da 'sudo apt update'.
+
+Per dettagli su un pacchetto usa 'apt policy NOME' o 'apt show NOME'. La presenza di un aggiornamento non implica che sia necessario installarlo immediatamente."""
+example = "apt list --upgradable"
+risk = "safe"
+distros = ["ubuntu-debian"]
+
+[[command]]
+title = "Pacchetti installati APT"
+command = "apt list --installed"
+description = "Elenca i pacchetti installati e le versioni."
+category = "Pacchetti"
+needs_edit = false
+guide = "Elenco informativo basato sul database APT. Puoi cercare un nome con apt list --installed 'MODELLO' oppure consultare dpkg -l."
+example = "apt list --installed 'linux*'"
+risk = "caution"
+distros = ["ubuntu-debian"]
+
+[[command]]
+title = "Pacchetto proprietario di un file"
+command = "dpkg -S <percorso>"
+description = "Cerca il pacchetto installato che fornisce un file."
+category = "Pacchetti"
+needs_edit = true
+guide = "dpkg -S cerca nei pacchetti installati: non cerca nei repository remoti come dnf provides. Per file non installati è possibile usare apt-file, se installato e con indici aggiornati."
+example = "dpkg -S /usr/bin/grep"
+risk = "safe"
+distros = ["ubuntu-debian"]
+
+[[command]]
+title = "Cronologia APT"
+command = "tail -n 100 /var/log/apt/history.log"
+description = "Mostra le transazioni APT recenti registrate nel file."
+category = "Pacchetti"
+needs_edit = false
+guide = "Il log può non esistere o essere ruotato; i file più vecchi possono essere compressi. Non registra necessariamente ogni modifica eseguita direttamente con dpkg. Non esiste un equivalente universale di dnf history undo."
+example = "tail -n 100 /var/log/apt/history.log"
+risk = "safe"
+distros = ["ubuntu-debian"]
+
+[[command]]
+title = "Cerca metapacchetti APT"
+command = "apt-cache search <testo>"
+description = "Cerca pacchetti e metapacchetti nei repository."
+category = "Pacchetti"
+needs_edit = true
+guide = "APT non usa gli stessi gruppi DNF. Metapacchetti e task possono raggruppare software, ma dipendono dalla distribuzione. Il comando cerca nei metadati e non installa nulla."
+example = "apt-cache search desktop"
+risk = "safe"
+distros = ["ubuntu-debian"]
+
+[[command]]
+title = "Pulisci cache APT"
+command = "sudo apt clean"
+description = "Elimina gli archivi dei pacchetti scaricati."
+category = "Pacchetti"
+needs_edit = true
+guide = "ATTENZIONE: clean elimina gli archivi scaricati dalla cache APT, non i pacchetti installati; un successivo download può essere necessario. Per eliminare solo archivi non più scaricabili usa autoclean. La rimozione di dipendenze usa invece autoremove: controlla prima con apt autoremove --simulate."
+example = "sudo apt clean"
+risk = "caution"
+distros = ["ubuntu-debian"]
+
+[[command]]
+title = "Aggiorna Flatpak"
+command = "flatpak update"
+description = "Aggiorna applicazioni e runtime Flatpak."
+category = "Pacchetti"
+needs_edit = true
+guide = "Flatpak potrebbe non essere installato o configurato. --user limita l'operazione all'utente; --system alle installazioni di sistema. Controlla il riepilogo prima di confermare. Questa operazione non aggiorna i pacchetti della distribuzione."
+example = "flatpak update --user"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Installa app Flatpak"
+command = "flatpak install flathub <app_id>"
+description = "Installa un'app da Flathub se la remota è configurata."
+category = "Pacchetti"
+needs_edit = true
+guide = "Flatpak e la remota Flathub potrebbero non essere presenti. Controlla prima flatpak remotes e cerca l'ID con flatpak search. --user sceglie l'installazione utente; --system quella di sistema. Esamina permessi e runtime prima di confermare."
+example = "flatpak install --user flathub org.videolan.VLC"
+risk = "caution"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Ispeziona regole iptables IPv4"
+command = "sudo iptables -L -n -v --line-numbers"
+description = "Legge catene e regole IPv4 senza modificarle."
+category = "Firewall e sicurezza"
+needs_edit = false
+guide = """
+Comando di sola lettura; iptables può non essere installato o essere un frontend di compatibilità.
+
+-n evita ricerche DNS, -v mostra contatori e interfacce, --line-numbers numera le regole.
+
+Controlla quale gestore è attivo nella tua distribuzione. Se UFW o firewalld gestisce il firewall, visualizza le regole ma non aggiungerne altre direttamente con iptables: potresti creare configurazioni incoerenti."""
+example = "sudo iptables -L INPUT -n -v --line-numbers"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Esporta regole iptables IPv4"
+command = "sudo iptables-save"
+description = "Stampa le regole iptables IPv4 correnti senza renderle persistenti."
+category = "Firewall e sicurezza"
+needs_edit = false
+guide = """
+L'output è una rappresentazione ripristinabile dello stato corrente; il comando non salva automaticamente un file e non garantisce persistenza al riavvio.
+
+Per IPv6 esiste ip6tables-save. Prima di salvare o ripristinare regole, identifica il gestore firewall della distribuzione e fai una copia delle configurazioni correnti."""
+example = "sudo iptables-save"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Leggi ruleset nftables"
+command = "sudo nft list ruleset"
+description = "Mostra tabelle, catene e regole nftables attive."
+category = "Firewall e sicurezza"
+needs_edit = false
+guide = """
+Comando di sola lettura. nftables è il framework moderno del kernel Linux; alcuni strumenti, come firewalld e iptables-nft, lo usano sotto il cofano.
+
+Usa 'sudo nft list tables' per un riepilogo delle tabelle. Evita di modificare regole da più strumenti contemporaneamente: usa il frontend gestito dalla tua distribuzione."""
+example = "sudo nft list ruleset"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Applicazioni Flatpak installate"
+command = "flatpak list --app"
+description = "Elenca le applicazioni Flatpak installate per utente e sistema."
+category = "Pacchetti"
+needs_edit = false
+guide = """
+Flatpak è opzionale e gestisce applicazioni separatamente dai pacchetti della distribuzione. Deve essere installato e configurato.
+
+VARIANTI
+flatpak list: applicazioni e runtime.
+flatpak list --app: solo applicazioni.
+flatpak list --user: installazioni dell'utente corrente.
+flatpak list --system: installazioni di sistema.
+
+Per aggiornare usa 'flatpak update'; per vedere i dettagli di un'app usa 'flatpak info ID'."""
+example = "flatpak list --app"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Cerca applicazione Flatpak"
+command = "flatpak search <testo>"
+description = "Cerca applicazioni nei repository Flatpak configurati."
+category = "Pacchetti"
+needs_edit = true
+guide = """
+Flatpak potrebbe non essere installato; la ricerca richiede remotes configurate. Mostra nome, descrizione, ID e remota. L'ID applicazione è il valore da usare con 'flatpak install'.
+
+Per aggiungere Flathub, se non è già configurato, consulta la documentazione della distribuzione prima di modificare le remotes."""
+example = "flatpak search 'video editor'"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Stato dei dispositivi NetworkManager"
+command = "nmcli device status"
+description = "Mostra dispositivi di rete, tipo e stato di connessione."
+category = "Rete"
+needs_edit = false
+guide = """
+nmcli è l'interfaccia testuale di NetworkManager, che potrebbe non essere installato o gestire la rete su questa distribuzione. Su Alpine sono comuni altre configurazioni di rete.
+
+VARIANTI
+nmcli device show: proprietà dettagliate.
+nmcli connection show: profili salvati.
+nmcli radio: stato Wi-Fi e WWAN.
+
+Per modificare connessioni usa prima 'nmcli connection show' e controlla attentamente nome e profilo: le modifiche possono interrompere la rete."""
+example = "nmcli device status"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Profili di rete salvati"
+command = "nmcli connection show"
+description = "Elenca i profili NetworkManager e indica quali sono attivi."
+category = "Rete"
+needs_edit = false
+guide = """
+Richiede NetworkManager e nmcli, che potrebbero non essere installati o attivi. Mostra i profili di connessione, non necessariamente i dispositivi fisici.
+
+VARIANTI
+nmcli connection show --active: solo profili attivi.
+nmcli connection show NOME: dettagli di un profilo.
+nmcli device status: stato delle schede di rete.
+
+Non condividere l'output completo senza controllarlo: alcune configurazioni possono contenere dati identificativi."""
+example = "nmcli connection show --active"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Route scelta per un indirizzo"
+command = "ip route get <indirizzo>"
+description = "Mostra interfaccia, gateway e indirizzo sorgente scelti per una destinazione."
+category = "Rete"
+needs_edit = true
+guide = """
+A differenza di 'ip route', questo comando simula la decisione di routing per una destinazione specifica. Richiede iproute2: in Alpine il comando ip di BusyBox può avere funzionalità diverse.
+
+VARIANTI
+ip -6 route get INDIRIZZO: percorso IPv6.
+ip route get INDIRIZZO from IP: prova una sorgente specifica.
+
+È utile per capire da quale interfaccia uscirebbe il traffico, ma non invia pacchetti."""
+example = "ip route get 1.1.1.1"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Porte in ascolto"
+command = "sudo ss -tulpn"
+description = "Mostra socket TCP/UDP in ascolto, porte e processi associati."
+category = "Rete"
+needs_edit = false
+guide = """
+ss legge le socket del kernel ed è normalmente fornito da iproute2, che potrebbe richiedere installazione. sudo permette di vedere più nomi di processo.
+
+OPZIONI
+-t: TCP; -u: UDP.
+-l: socket in ascolto.
+-p: processo associato.
+-n: porte e indirizzi numerici.
+-a: tutte le socket, non solo quelle in ascolto.
+
+Per cercare una porta puoi aggiungere '| grep :8080'."""
+example = "sudo ss -tulpn"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Controlla intestazioni HTTP"
+command = "curl -I <url>"
+description = "Invia una richiesta HTTP HEAD e mostra stato e intestazioni della risposta."
+category = "Rete"
+needs_edit = true
+guide = """
+curl può richiedere installazione. Verifica raggiungibilità e risposta di un server web senza scaricare il corpo della pagina.
+
+OPZIONI
+-I: richiesta HEAD.
+-L: segui reindirizzamenti.
+-v: dettagli della connessione TLS/HTTP.
+--max-time 10: timeout massimo in secondi.
+
+Non usare -k come soluzione permanente: disattiva la verifica del certificato TLS."""
+example = "curl -I -L --max-time 10 https://example.com"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Regole iptables in sintassi comando"
+command = "sudo iptables -S"
+description = "Mostra policy e regole IPv4 nel formato usato per crearle."
+category = "Firewall e sicurezza"
+needs_edit = false
+guide = """
+iptables -S è informativo e non cambia il firewall.
+
+VARIANTI
+-S INPUT: solo catena INPUT.
+-t nat -S: regole della tabella NAT.
+-L -n -v: formato tabellare con contatori.
+
+Per IPv6 usa ip6tables. Su sistemi con backend nft le regole possono essere rappresentate tramite compatibilità nftables."""
+example = "sudo iptables -S INPUT"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Verifica se una regola iptables esiste"
+command = "sudo iptables -C INPUT -p tcp --dport <porta> -j ACCEPT"
+description = "Controlla una regola senza aggiungerla; il codice di uscita indica se esiste."
+category = "Firewall e sicurezza"
+needs_edit = true
+guide = """
+-C verifica la corrispondenza e non modifica la catena.
+
+Per leggere l'esito in modo chiaro controlla il codice di uscita subito dopo il comando con 'echo $?': 0 significa regola trovata, diverso da 0 significa non trovata o errore.
+
+Completa la specifica con gli stessi match usati nella regola originale."""
+example = "sudo iptables -C INPUT -p tcp --dport 443 -j ACCEPT; echo $?"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+    "alpine",
+    "other",
+]
+
+[[command]]
+title = "Stato UFW"
+command = "sudo ufw status verbose"
+description = "Mostra stato, policy predefinite e regole UFW."
+category = "Firewall e sicurezza"
+needs_edit = false
+guide = """
+UFW è il frontend firewall comune su Ubuntu e può non essere installato o attivo su tutte le derivate Debian.
+
+VARIANTI
+ufw status numbered: aggiunge numeri alle regole.
+ufw app list: profili applicativi disponibili.
+ufw app info NOME: porte definite da un profilo.
+
+Preferisci UFW se è il gestore già configurato; non combinare modifiche manuali iptables con le regole UFW."""
+example = "sudo ufw status numbered"
+risk = "safe"
+distros = ["ubuntu-debian"]
+
+[[command]]
+title = "Profili applicativi UFW"
+command = "sudo ufw app list"
+description = "Elenca i profili applicativi che UFW può consentire."
+category = "Firewall e sicurezza"
+needs_edit = false
+guide = """
+I profili usano nomi leggibili come OpenSSH e possono consentire una o più porte.
+
+Prima di applicare un profilo controllane le porte con 'sudo ufw app info NOME'. I profili disponibili dipendono dai pacchetti installati."""
+example = "sudo ufw app info OpenSSH"
+risk = "safe"
+distros = ["ubuntu-debian"]
+
+[[command]]
+title = "Consenti porta con UFW"
+command = "sudo ufw allow <porta>/tcp"
+description = "Aggiunge una regola UFW persistente per una porta TCP."
+category = "Firewall e sicurezza"
+needs_edit = true
+guide = """
+UFW applica la regola immediatamente e la conserva nella propria configurazione.
+
+VARIANTI
+ufw allow PORTA/udp: UDP.
+ufw allow from RETE to any port PORTA proto tcp: limita la sorgente.
+ufw allow OpenSSH: usa il profilo SSH se installato.
+
+Apri solo le porte indispensabili. Se sei collegato da remoto via SSH, controlla prima di non bloccare l'accesso."""
+example = "sudo ufw allow 8443/tcp"
+risk = "caution"
+distros = ["ubuntu-debian"]
+
+[[command]]
+title = "Rimuovi regola UFW"
+command = "sudo ufw delete allow <porta>/tcp"
+description = "Elimina una regola UFW corrispondente."
+category = "Firewall e sicurezza"
+needs_edit = true
+guide = """
+La sintassi deve corrispondere alla regola esistente. In alternativa usa 'ufw status numbered' e rimuovi per numero con 'ufw delete NUMERO'.
+
+Dopo la rimozione verifica con 'ufw status numbered'."""
+example = "sudo ufw delete allow 8443/tcp"
+risk = "safe"
+distros = ["ubuntu-debian"]
+
+[[command]]
+title = "Attiva UFW"
+command = "sudo ufw enable"
+description = "Abilita il firewall UFW e le regole configurate."
+category = "Firewall e sicurezza"
+needs_edit = true
+guide = """
+ATTENZIONE: l'attivazione può interrompere connessioni entranti.
+
+Se usi il computer da remoto, aggiungi e verifica prima una regola per SSH (ad esempio il profilo OpenSSH), poi attiva UFW. Su desktop locale, controlla comunque i servizi che devono ricevere connessioni.
+
+Per controllare senza modificare usa 'ufw status verbose'."""
+example = "sudo ufw enable"
+risk = "caution"
+distros = ["ubuntu-debian"]
+
+[[command]]
+title = "Log del kernel all'avvio"
+command = "journalctl -k -b"
+description = "Mostra i messaggi del kernel per l'avvio corrente."
+category = "Avvio e kernel"
+needs_edit = false
+guide = """
+journalctl -k filtra il journal ai messaggi del kernel.
+
+OPZIONI
+-b: avvio corrente; -b -1: avvio precedente.
+-p warning: warning e priorità più gravi.
+-n 200: limita le righe mostrate.
+-f: segue nuovi messaggi.
+
+Per una vista non systemd usa dmesg, se disponibile."""
+example = "journalctl -k -b -p warning -n 200"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+]
+
+[[command]]
+title = "Tempi di avvio dei servizi"
+command = "systemd-analyze blame"
+description = "Ordina i servizi in base al tempo impiegato nella fase di avvio."
+category = "Avvio e kernel"
+needs_edit = false
+guide = """
+systemd-analyze blame mostra il tempo di attivazione delle unità, non necessariamente quanto abbiano ritardato l'intero avvio: molti servizi partono in parallelo.
+
+VARIANTI
+systemd-analyze time: riepilogo del boot.
+systemd-analyze critical-chain: catena critica.
+--no-pager: stampa direttamente senza pager."""
+example = "systemd-analyze blame --no-pager"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+]
+
+[[command]]
+title = "Catena critica di avvio"
+command = "systemd-analyze critical-chain"
+description = "Mostra le dipendenze che hanno determinato il completamento del boot."
+category = "Avvio e kernel"
+needs_edit = false
+guide = """
+La catena evidenzia le unità che hanno condizionato il tempo di avvio.
+
+Puoi specificare un target o servizio per restringere l'analisi. I tempi non sono sempre sommabili perché diverse unità vengono avviate in parallelo."""
+example = "systemd-analyze critical-chain graphical.target"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+]
+
+[[command]]
+title = "Elenco crash applicazioni"
+command = "coredumpctl list"
+description = "Elenca i core dump registrati da systemd-coredump."
+category = "Avvio e kernel"
+needs_edit = false
+guide = """
+coredumpctl è disponibile se systemd-coredump è installato e configurato.
+
+VARIANTI
+coredumpctl info PID: dettagli di un crash.
+coredumpctl list --since today: intervallo temporale.
+coredumpctl debug PID: apre un debugger se disponibile.
+
+Un core dump può contenere dati in memoria: trattalo come materiale sensibile."""
+example = "coredumpctl list"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+]
+
+[[command]]
+title = "Analisi hardening unità systemd"
+command = "systemd-analyze security <servizio>"
+description = "Valuta le restrizioni di sicurezza dichiarate da un'unità systemd."
+category = "Sicurezza sistema"
+needs_edit = true
+guide = """
+L'analisi è indicativa e non sostituisce una revisione della configurazione o del threat model.
+
+Può mostrare quali opzioni di sandboxing sono abilitate o mancanti. Non modifica l'unità.
+
+Usa il nome completo, ad esempio sshd.service; alcune unità non supportano tutte le opzioni di isolamento."""
+example = "systemd-analyze security sshd.service"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+]
+
+[[command]]
+title = "Servizi non riusciti"
+command = "systemctl --failed"
+description = "Mostra le unità systemd che si trovano in stato failed."
+category = "Servizi e log"
+needs_edit = false
+guide = """
+Elenca le unità fallite nella sessione corrente.
+
+VARIANTI
+systemctl --failed --type=service: solo servizi.
+systemctl list-units --type=service --state=running: servizi attivi.
+systemctl list-unit-files --type=service: unità installate e stato di abilitazione.
+
+Un servizio failed non è sempre la causa del problema: apri il suo log con journalctl prima di riavviarlo."""
+example = "systemctl --failed --type=service"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+]
+
+[[command]]
+title = "Stato di un servizio"
+command = "systemctl status <servizio>"
+description = "Mostra stato, processo e ultime righe di log di un servizio systemd."
+category = "Servizi e log"
+needs_edit = true
+guide = """
+Lo stato include se il servizio è attivo, disabilitato o fallito e spesso mostra le righe recenti del journal.
+
+Usa il nome dell'unità, spesso con suffisso .service. Premi 'q' per uscire dalla vista paginata.
+
+Per vedere solo i log: journalctl -u NOME.service."""
+example = "systemctl status NetworkManager.service"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+]
+
+[[command]]
+title = "Riavvia servizio"
+command = "sudo systemctl restart <servizio>"
+description = "Riavvia un servizio systemd senza riavviare il computer."
+category = "Servizi e log"
+needs_edit = true
+guide = """
+restart arresta e riavvia il servizio. Le connessioni o le applicazioni che dipendono da esso possono interrompersi per qualche istante.
+
+VARIANTI
+start: avvia senza riavvio.
+stop: arresta.
+try-restart: riavvia solo se era già attivo.
+
+Dopo l'operazione controlla l'esito con 'systemctl status'."""
+example = "sudo systemctl restart NetworkManager.service"
+risk = "caution"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+]
+
+[[command]]
+title = "Abilita e avvia servizio"
+command = "sudo systemctl enable --now <servizio>"
+description = "Avvia un servizio subito e lo abilita anche ai successivi avvii."
+category = "Servizi e log"
+needs_edit = true
+guide = """
+enable configura l'avvio automatico; --now avvia immediatamente l'unità.
+
+Per il solo avvio usa 'sudo systemctl start'. Per annullare l'avvio automatico usa 'sudo systemctl disable NOME.service'. Verifica prima che il servizio sia quello desiderato."""
+example = "sudo systemctl enable --now sshd.service"
+risk = "caution"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+]
+
+[[command]]
+title = "Avvisi e errori di questo avvio"
+command = "journalctl -b -p warning"
+description = "Filtra il journal del boot corrente mostrando warning e livelli più gravi."
+category = "Servizi e log"
+needs_edit = false
+guide = """
+journalctl legge il journal di systemd.
+
+OPZIONI
+-b: avvio corrente; -b -1: avvio precedente.
+-p warning: warning e priorità più gravi (err, crit, alert, emerg).
+-n 100: ultime 100 righe.
+-f: segui nuovi messaggi in tempo reale.
+
+Per vedere tutti i messaggi senza filtro usa 'journalctl -b'."""
+example = "journalctl -b -p warning -n 100"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+]
+
+[[command]]
+title = "Segui log di un servizio"
+command = "sudo journalctl -f -u <servizio>"
+description = "Mostra in tempo reale i nuovi messaggi di un servizio specifico."
+category = "Servizi e log"
+needs_edit = true
+guide = """
+La vista resta aperta mentre arrivano nuovi messaggi. Premi Ctrl+C per interrompere.
+
+VARIANTI
+-u NOME.service: filtra per unità.
+-b: limita al boot corrente.
+-n 100: mostra prima le ultime 100 righe.
+-p err: solo errori e priorità superiori.
+
+Per una ricerca non in tempo reale rimuovi -f."""
+example = "sudo journalctl -b -u NetworkManager.service -n 100"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+]
+
+[[command]]
+title = "Spazio occupato dai log"
+command = "journalctl --disk-usage"
+description = "Mostra lo spazio su disco usato dal journal systemd."
+category = "Servizi e log"
+needs_edit = false
+guide = """
+Questo comando è informativo e non elimina log.
+
+La pulizia del journal si esegue con opzioni come --vacuum-time o --vacuum-size: usale solo se devi davvero liberare spazio, perché rimuovono cronologia diagnostica."""
+example = "journalctl --disk-usage"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "fedora-nobara",
+    "bazzite",
+    "arch",
+    "opensuse",
+]
+
+[[command]]
+title = "Stato profili AppArmor"
+command = "sudo aa-status"
+description = "Mostra profili AppArmor caricati e processi confinati."
+category = "Sicurezza sistema"
+needs_edit = false
+guide = """
+aa-status è disponibile se AppArmor e i relativi strumenti sono installati.
+
+L'output distingue profili enforcing e complain. Complain registra violazioni senza bloccarle; non implica che il profilo sia inutile.
+
+Non disabilitare un profilo solo per far funzionare un'applicazione: individua prima la regola negata e la risorsa necessaria."""
+example = "sudo aa-status"
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "opensuse",
+]
+
+[[command]]
+title = "Negazioni AppArmor recenti"
+command = """sudo journalctl -k -b | grep -F 'apparmor="DENIED"'"""
+description = "Cerca nel log del kernel le negazioni AppArmor dell'avvio corrente."
+category = "Sicurezza sistema"
+needs_edit = false
+guide = """
+Il filtro è di sola lettura e mostra righe del kernel contenenti la stringa di negazione.
+
+-b limita all'avvio corrente; -k seleziona i messaggi del kernel; grep -F cerca testo letterale.
+
+Su sistemi senza journal usa il log kernel/syslog configurato. Controlla profilo, processo e percorso prima di modificare policy."""
+example = """sudo journalctl -k -b | grep -F 'apparmor="DENIED"'"""
+risk = "safe"
+distros = [
+    "ubuntu-debian",
+    "opensuse",
+]
+
+[[command]]
+title = "Aggiorna pacchetti"
+command = "sudo dnf upgrade --refresh"
+description = "Aggiorna metadati e pacchetti."
+category = "Pacchetti"
+needs_edit = false
+guide = """
+aggiorna i metadati e installa gli aggiornamenti disponibili. In Fedora/Nobara il comando verifica dipendenze e transazione prima di chiedere conferma.
+
+OPZIONI
+--refresh: scarica metadati aggiornati prima di controllare gli aggiornamenti.
+--assumeno: mostra la transazione ma risponde no alle richieste di conferma.
+--allowerasing: permette di rimuovere pacchetti per risolvere conflitti; usalo solo dopo aver letto con attenzione il riepilogo.
+
+Dopo aggiornamenti di kernel o componenti di sistema può essere necessario riavviare."""
+example = "sudo dnf upgrade --refresh"
+risk = "caution"
+distros = ["fedora-nobara"]
+
+[[command]]
+title = "Installa pacchetto"
+command = "sudo dnf install <pacchetto>"
+description = "Sostituisci <pacchetto> con il nome del pacchetto."
+category = "Pacchetti"
+needs_edit = true
+guide = """
+Installa un pacchetto e risolve le dipendenze dai repository configurati.
+
+VARIANTI
+sudo dnf install NOME: installa il pacchetto.
+sudo dnf install ./file.rpm: installa un RPM locale e prova a risolverne le dipendenze.
+--refresh: aggiorna i metadati prima dell'operazione.
+--assumeno: simula il riepilogo rispondendo no alle conferme.
+
+Leggi sempre la lista di installazioni/rimozioni prima di confermare. Evita RPM scaricati da fonti non attendibili."""
+example = "sudo dnf install --refresh htop"
+risk = "caution"
+distros = ["fedora-nobara"]
+
+[[command]]
+title = "Cerca pacchetto"
+command = "dnf search <testo>"
+description = "Cerca un pacchetto nei repository."
+category = "Pacchetti"
+needs_edit = true
+guide = """
+Cerca pacchetti per nome e descrizione nei repository abilitati.
+
+VARIANTI
+search TESTO: ricerca ampia.
+list --available MODELLO: filtra i nomi disponibili.
+info PACCHETTO: mostra dettagli di una corrispondenza.
+provides '*/PERCORSO': trova il pacchetto che fornisce un file.
+
+Le virgolette singole mantengono i caratteri jolly per DNF invece di farli espandere dalla shell."""
+example = "dnf search 'system monitor'"
+risk = "safe"
+distros = ["fedora-nobara"]
+
+[[command]]
+title = "Pacchetti installati"
+command = "dnf list --installed"
+description = "Elenca i pacchetti installati e le relative versioni."
+category = "Pacchetti"
+needs_edit = false
+guide = """
+dnf list mostra pacchetti installati o disponibili nei repository.
+
+VARIANTI
+--installed: solo pacchetti installati.
+--available: solo pacchetti disponibili.
+--updates: pacchetti aggiornabili.
+
+Per cercare una parte del nome aggiungi un modello, ad esempio 'dnf list --installed *kernel*'."""
+example = "dnf list --installed '*kernel*'"
+risk = "caution"
+distros = ["fedora-nobara"]
+
+[[command]]
+title = "Informazioni pacchetto"
+command = "dnf info <pacchetto>"
+description = "Mostra versione, repository, dimensione e descrizione di un pacchetto."
+category = "Pacchetti"
+needs_edit = true
+guide = """
+dnf info interroga i metadati del pacchetto senza installarlo.
+
+VARIANTI
+--installed: limita la ricerca ai pacchetti già installati.
+--available: cerca tra quelli disponibili nei repository.
+
+Il nome può essere anche un modello. Se non sai il nome esatto, usa prima 'dnf search'."""
+example = "dnf info --installed firefox"
+risk = "safe"
+distros = ["fedora-nobara"]
+
+[[command]]
+title = "Quale pacchetto fornisce un file"
+command = "dnf provides <percorso-o-modello>"
+description = "Individua il pacchetto che contiene un comando o un file."
+category = "Pacchetti"
+needs_edit = true
+guide = """
+dnf provides cerca nei metadati quale pacchetto installa un determinato percorso.
+
+Usa il percorso completo quando lo conosci. Per cercare file che terminano con un nome, racchiudi il modello tra apici così la shell non lo espande localmente.
+
+La ricerca può richiedere metadati di repository aggiornati."""
+example = "dnf provides '*/libexample.so.1'"
+risk = "safe"
+distros = ["fedora-nobara"]
+
+[[command]]
+title = "Rimuovi pacchetto"
+command = "sudo dnf remove <pacchetto>"
+description = "Rimuove il pacchetto indicato dopo aver mostrato le dipendenze coinvolte."
+category = "Pacchetti"
+needs_edit = true
+guide = """
+DNF mostra il riepilogo delle rimozioni e chiede conferma.
+
+Prima di confermare, controlla se nella transazione compaiono componenti desktop, driver o dipendenze usate da altre applicazioni. Per annullare al prompt, rispondi 'n'.
+
+La rimozione del pacchetto normalmente conserva i file di configurazione dell'utente."""
+example = "sudo dnf remove htop"
+risk = "caution"
+distros = ["fedora-nobara"]
+
+[[command]]
+title = "Cronologia DNF"
+command = "sudo dnf history list"
+description = "Mostra le transazioni recenti eseguite dal gestore pacchetti."
+category = "Pacchetti"
+needs_edit = false
+guide = """
+La cronologia aiuta a capire quando un pacchetto è stato installato, aggiornato o rimosso.
+
+VARIANTI
+sudo dnf history info ID: dettagli della transazione.
+sudo dnf history undo ID: prova ad annullare una transazione; può richiedere download e può non essere possibile se le versioni non sono più disponibili.
+
+Controlla sempre il riepilogo proposto prima di confermare un'operazione di undo."""
+example = "sudo dnf history list"
+risk = "safe"
+distros = ["fedora-nobara"]
+
+[[command]]
+title = "Gruppi software disponibili"
+command = "sudo dnf group list"
+description = "Elenca gruppi e ambienti software installabili tramite DNF."
+category = "Pacchetti"
+needs_edit = false
+guide = """
+I gruppi raggruppano strumenti correlati, ad esempio tool di sviluppo.
+
+VARIANTI
+sudo dnf group list --installed: gruppi già presenti.
+sudo dnf group info "Development Tools": dettagli di un gruppo.
+sudo dnf group install "Development Tools": installa il gruppo.
+
+Il nome visualizzato dipende dai metadati e dalla lingua dei repository."""
+example = 'sudo dnf group info "Development Tools"'
+risk = "safe"
+distros = ["fedora-nobara"]
+
+[[command]]
+title = "Pulisci cache DNF"
+command = "sudo dnf clean packages"
+description = "Rimuove i pacchetti RPM scaricati nella cache, senza disinstallare software."
+category = "Pacchetti"
+needs_edit = false
+guide = """
+La pulizia della cache può liberare spazio, ma il download dei pacchetti potrebbe essere necessario di nuovo.
+
+VARIANTI
+sudo dnf clean packages: solo RPM scaricati.
+sudo dnf clean metadata: metadati dei repository.
+sudo dnf clean all: tutte le cache DNF.
+
+Non usare clean come metodo per correggere un aggiornamento interrotto senza prima controllare la transazione."""
+example = "sudo dnf clean packages"
+risk = "caution"
+distros = ["fedora-nobara"]
+
+[[command]]
+title = "Verifica un pacchetto RPM"
+command = "rpm -q <pacchetto>"
+description = "Controlla se il pacchetto è installato e ne stampa la versione."
+category = "Sistema"
+needs_edit = true
+guide = """
+rpm -q interroga il database RPM locale e non installa o rimuove software.
+
+VARIANTI
+rpm -qa: tutti i pacchetti installati.
+rpm -qi NOME: informazioni complete.
+rpm -ql NOME: file installati dal pacchetto.
+rpm -qf /percorso/file: quale pacchetto possiede un file."""
+example = "rpm -q kernel"
+risk = "safe"
+distros = [
+    "fedora-nobara",
+    "bazzite",
+    "opensuse",
+]
+
+[[command]]
+title = "Stato di firewalld"
+command = "sudo firewall-cmd --state"
+description = "Controlla se il servizio firewalld è attivo."
+category = "Firewall e sicurezza"
+needs_edit = false
+guide = """
+Fedora usa normalmente firewalld come interfaccia del firewall, ma la configurazione può variare. Se il comando non esiste o firewalld è fermo, controlla la configurazione della tua installazione prima di attivare un altro gestore.
+
+Comandi informativi: --state, --get-active-zones e --list-all. Preferisci firewall-cmd alle regole iptables manuali quando firewalld gestisce il sistema."""
+example = "sudo firewall-cmd --state"
+risk = "safe"
+distros = ["fedora-nobara"]
+
+[[command]]
+title = "Zone firewalld attive"
+command = "sudo firewall-cmd --get-active-zones"
+description = "Mostra le zone attive e le interfacce associate."
+category = "Firewall e sicurezza"
+needs_edit = false
+guide = """
+Le zone applicano regole diverse alle interfacce.
+
+VARIANTI
+--get-default-zone: zona predefinita.
+--get-active-zones: zone attive e interfacce.
+--list-all --zone=public: regole di una zona specifica.
+
+Controlla la zona corretta prima di aprire porte: una regola aggiunta alla zona sbagliata potrebbe non avere effetto."""
+example = "sudo firewall-cmd --get-active-zones"
+risk = "safe"
+distros = ["fedora-nobara"]
+
+[[command]]
+title = "Regole firewalld della zona predefinita"
+command = "sudo firewall-cmd --list-all"
+description = "Mostra servizi, porte e interfacce consentiti nella zona predefinita."
+category = "Firewall e sicurezza"
+needs_edit = false
+guide = """
+È un comando di sola lettura.
+
+VARIANTI
+--list-all-zones: tutte le zone.
+--list-services: servizi consentiti.
+--list-ports: porte aggiunte manualmente.
+--zone=public: seleziona una zona esplicita.
+
+Un servizio firewalld è un nome predefinito con porte associate, ad esempio ssh; una porta esplicita si indica come NUMERO/tcp o NUMERO/udp."""
+example = "sudo firewall-cmd --zone=public --list-all"
+risk = "safe"
+distros = [
+    "fedora-nobara",
+    "opensuse",
+]
+
+[[command]]
+title = "Apri porta temporaneamente"
+command = "sudo firewall-cmd --add-port=<porta>/tcp"
+description = "Aggiunge una porta alla configurazione runtime di firewalld."
+category = "Firewall e sicurezza"
+needs_edit = true
+guide = """
+La regola runtime è temporanea e normalmente scompare al riavvio o al reload.
+
+Prima verifica zona e porta. Usa --zone=public se necessario; /tcp e /udp indicano il protocollo. Apri solo porte richieste da un servizio che conosci.
+
+Per renderla persistente usa --permanent, poi --reload. Per rimuoverla dalla configurazione runtime usa --remove-port."""
+example = "sudo firewall-cmd --zone=public --add-port=8080/tcp"
+risk = "caution"
+distros = [
+    "fedora-nobara",
+    "opensuse",
+]
+
+[[command]]
+title = "Apri porta in modo permanente"
+command = "sudo firewall-cmd --add-port=<porta>/tcp --permanent"
+description = "Salva una porta nella configurazione permanente di firewalld."
+category = "Firewall e sicurezza"
+needs_edit = true
+guide = """
+La modifica permanente non sempre aggiorna subito le regole runtime: applicala con 'sudo firewall-cmd --reload'.
+
+Prima di eseguire, conferma la zona, il numero di porta e il protocollo. Per una porta standard valuta un servizio firewalld, ad esempio --add-service=ssh, invece di una regola numerica.
+
+Per annullare: --remove-port=PORTA/tcp --permanent, poi --reload."""
+example = "sudo firewall-cmd --zone=public --add-port=8080/tcp --permanent"
+risk = "caution"
+distros = ["fedora-nobara"]
+
+[[command]]
+title = "Consenti servizio firewalld"
+command = "sudo firewall-cmd --add-service=<servizio> --permanent"
+description = "Aggiunge alla zona una definizione firewalld, ad esempio ssh o https."
+category = "Firewall e sicurezza"
+needs_edit = true
+guide = """
+I nomi servizio mappano protocolli e porte predefiniti. Verifica quelli disponibili con 'firewall-cmd --get-services'.
+
+Dopo la modifica permanente esegui 'sudo firewall-cmd --reload'. Specifica --zone=public se la zona attiva è diversa.
+
+Concedi solo il servizio necessario e solo sulla zona corretta."""
+example = "sudo firewall-cmd --zone=public --add-service=https --permanent"
+risk = "caution"
+distros = [
+    "fedora-nobara",
+    "opensuse",
+]
+
+[[command]]
+title = "Rimuovi porta firewalld"
+command = "sudo firewall-cmd --remove-port=<porta>/tcp --permanent"
+description = "Rimuove una regola porta dalla configurazione permanente di firewalld."
+category = "Firewall e sicurezza"
+needs_edit = true
+guide = """
+La rimozione permanente richiede un reload per aggiornare la configurazione runtime.
+
+Usa lo stesso numero di porta, protocollo e zona con cui è stata creata la regola. Controlla prima le regole con --list-all.
+
+Per la sola configurazione runtime ometti --permanent."""
+example = "sudo firewall-cmd --zone=public --remove-port=8080/tcp --permanent"
+risk = "caution"
+distros = [
+    "fedora-nobara",
+    "opensuse",
+]
+
+[[command]]
+title = "Applica configurazione firewalld"
+command = "sudo firewall-cmd --reload"
+description = "Ricarica la configurazione permanente di firewalld."
+category = "Firewall e sicurezza"
+needs_edit = false
+guide = """
+Il reload applica le modifiche permanenti senza riavviare il computer.
+
+Attenzione: le modifiche runtime non salvate possono essere perse. Dopo il reload verifica il risultato con 'firewall-cmd --list-all'."""
+example = "sudo firewall-cmd --reload"
+risk = "caution"
+distros = ["fedora-nobara"]
+
+[[command]]
+title = "Regole iptables in formato leggibile"
+command = "sudo iptables -L -n -v --line-numbers"
+description = "Elenca catene, policy, contatori e numeri di riga IPv4."
+category = "Firewall e sicurezza"
+needs_edit = false
+guide = """
+Usa questa forma per ispezionare le regole senza modificarle.
+
+OPZIONI
+-L: elenca le catene.
+-n: non risolve nomi DNS o servizi.
+-v: mostra interfacce e contatori.
+--line-numbers: numera le regole.
+-t nat: seleziona la tabella NAT invece di filter.
+
+Su Fedora firewalld è normalmente il gestore consigliato: non aggiungere regole manuali senza capire come interagiscono con esso."""
+example = "sudo iptables -L INPUT -n -v --line-numbers"
+risk = "safe"
+distros = ["fedora-nobara"]
+
+[[command]]
+title = "Salva regole iptables attive"
+command = "sudo iptables-save"
+description = "Stampa tutte le regole IPv4 correnti in formato ripristinabile."
+category = "Firewall e sicurezza"
+needs_edit = false
+guide = """
+iptables-save esporta lo stato corrente su standard output; non lo rende persistente da solo.
+
+Per conservarne una copia reindirizza l'output a un file protetto, dopo aver verificato che non contenga dati o regole indesiderate. Il meccanismo di persistenza dipende dalla distribuzione e può entrare in conflitto con firewalld.
+
+IPv6: ip6tables-save."""
+example = "sudo iptables-save"
+risk = "safe"
+distros = ["fedora-nobara"]
+
+[[command]]
+title = "Aggiungi regola iptables INPUT"
+command = "sudo iptables -A INPUT -p tcp --dport <porta> -m conntrack --ctstate NEW -j ACCEPT"
+description = "Aggiunge in coda una regola IPv4 per connessioni TCP nuove verso la porta scelta."
+category = "Firewall e sicurezza"
+needs_edit = true
+guide = """
+SINTASSI
+-A INPUT: aggiunge in fondo alla catena INPUT.
+-p tcp: limita la regola a TCP.
+--dport: porta di destinazione.
+-m conntrack --ctstate NEW: seleziona nuove connessioni.
+-j ACCEPT: consente i pacchetti che corrispondono.
+
+ATTENZIONE
+Su Fedora preferisci firewalld quando è attivo. La regola iptables può essere temporanea, non gestita da firewalld e non sopravvivere al riavvio. Non aprire porte pubblicamente senza necessità; valuta di limitare la sorgente con -s RETE/CIDR."""
+example = "sudo iptables -A INPUT -p tcp --dport 8443 -m conntrack --ctstate NEW -j ACCEPT"
+risk = "caution"
+distros = ["fedora-nobara"]
+
+[[command]]
+title = "Rimuovi regola iptables per specifica"
+command = "sudo iptables -D INPUT -p tcp --dport <porta> -m conntrack --ctstate NEW -j ACCEPT"
+description = "Rimuove dalla catena la regola che corrisponde alla specifica indicata."
+category = "Firewall e sicurezza"
+needs_edit = true
+guide = """
+La specifica deve corrispondere alla regola esistente. Se non sei sicuro, prima usa 'iptables -L INPUT -n -v --line-numbers'.
+
+In alternativa rimuovi per numero con '-D INPUT NUMERO', ricontrollando l'elenco dopo ogni rimozione perché i numeri cambiano.
+
+Questa operazione modifica il firewall attivo. Con firewalld, rimuovi la regola tramite firewall-cmd invece di intervenire direttamente."""
+example = "sudo iptables -D INPUT -p tcp --dport 8443 -m conntrack --ctstate NEW -j ACCEPT"
+risk = "caution"
+distros = ["fedora-nobara"]
+
+[[command]]
+title = "Visualizza ruleset nftables"
+command = "sudo nft list ruleset"
+description = "Mostra tabelle, catene e regole del firewall nftables."
+category = "Firewall e sicurezza"
+needs_edit = false
+guide = """
+Fedora usa nftables sotto il cofano in molte configurazioni, anche quando si utilizza firewalld o il frontend iptables-nft.
+
+Questo comando è di sola lettura. Evita di modificare contemporaneamente le stesse regole con nft, iptables e firewall-cmd: scegli il gestore già attivo e usalo in modo coerente."""
+example = "sudo nft list ruleset"
+risk = "safe"
+distros = ["fedora-nobara"]
+
+[[command]]
+title = "Modalità SELinux"
+command = "getenforce"
+description = "Mostra se SELinux è enforcing, permissive o disabilitato."
+category = "Sicurezza sistema"
+needs_edit = false
+guide = """
+getenforce è fornito dagli strumenti SELinux e può richiedere installazione.
+
+Enforcing applica le policy e registra le negazioni; permissive registra ma non blocca; Disabled significa che SELinux non è attivo.
+
+Non cambiare modalità come prima soluzione. Cerca prima gli eventi AVC e verifica contesto e policy."""
+example = "getenforce"
+risk = "safe"
+distros = [
+    "fedora-nobara",
+    "bazzite",
+]
+
+[[command]]
+title = "Stato dettagliato SELinux"
+command = "sestatus"
+description = "Mostra modalità, policy caricata e informazioni SELinux aggiuntive."
+category = "Sicurezza sistema"
+needs_edit = false
+guide = """
+sestatus è uno strumento informativo del pacchetto policycoreutils.
+
+Confronta modalità corrente e modalità nel file di configurazione. Un riavvio può essere necessario per alcune modifiche di stato; evita di disabilitare SELinux per aggirare un errore senza averne individuato la causa."""
+example = "sestatus"
+risk = "safe"
+distros = [
+    "fedora-nobara",
+    "bazzite",
+]
+
+[[command]]
+title = "Eventi di negazione SELinux"
+command = "sudo ausearch -m AVC -ts recent"
+description = "Cerca eventi AVC recenti nel log audit."
+category = "Sicurezza sistema"
+needs_edit = false
+guide = """
+ausearch appartiene agli strumenti audit e richiede che gli eventi siano stati registrati.
+
+-m AVC: seleziona decisioni SELinux.
+-ts recent: intervallo recente.
+
+Leggi l'evento completo: un AVC non significa automaticamente che la policy sia sbagliata. Evita di applicare regole generate senza aver verificato processo, percorso e contesto."""
+example = "sudo ausearch -m AVC -ts recent"
+risk = "safe"
+distros = [
+    "fedora-nobara",
+    "bazzite",
+]
+
+[[command]]
+title = "Simula ripristino contesto SELinux"
+command = "sudo restorecon -n -Rv <percorso>"
+description = "Mostra quali etichette SELinux cambierebbero, senza applicare modifiche."
+category = "Sicurezza sistema"
+needs_edit = true
+guide = """
+La modalità -n è no-change: elenca le correzioni proposte senza cambiare i file.
+
+-R: visita ricorsivamente.
+-v: mostra dettagli.
+
+Rimuovere -n applica davvero le etichette previste dalla policy; fallo solo dopo aver controllato il percorso e l'output della simulazione."""
+example = "sudo restorecon -n -Rv /var/www"
+risk = "safe"
+distros = [
+    "fedora-nobara",
+    "bazzite",
+]
+
+[[command]]
+title = "Aggiorna Flatpak"
+command = "flatpak update"
+description = "Aggiorna le applicazioni Flatpak."
+category = "Pacchetti"
+needs_edit = false
+guide = """
+Aggiorna applicazioni e runtime Flatpak senza cambiare il deployment di base di Bazzite.
+
+VARIANTI
+flatpak update --app: solo applicazioni.
+flatpak update --system: installazioni di sistema.
+flatpak update --user: installazioni dell'utente.
+flatpak remote-ls flathub: catalogo remoto, se Flathub è configurato.
+
+Flatpak può chiedere conferma e mostrare download e spazio richiesto."""
+example = "flatpak update"
+risk = "safe"
+distros = ["bazzite"]
+
+[[command]]
+title = "Stato sistema"
+command = "rpm-ostree status"
+description = "Mostra deployment e aggiornamenti del sistema immutabile."
+category = "Sistema"
+needs_edit = false
+guide = """
+Bazzite usa un sistema image-based/immutabile: gli aggiornamenti creano un nuovo deployment invece di modificare i file di sistema in-place.
+
+VARIANTI
+rpm-ostree status -v: più dettagli sui deployment.
+rpm-ostree status --json: output strutturato.
+
+Dopo un aggiornamento controlla il deployment attivo e quello preparato. Le modifiche staged diventano attive dopo il riavvio."""
+example = "rpm-ostree status -v"
+risk = "caution"
+distros = ["bazzite"]
+
+[[command]]
+title = "Aggiorna immagine sistema"
+command = "rpm-ostree upgrade"
+description = "Prepara un aggiornamento del sistema; richiede riavvio."
+category = "Pacchetti"
+needs_edit = false
+guide = """
+Scarica e prepara un deployment aggiornato dai repository configurati.
+
+L'aggiornamento non sostituisce immediatamente la sessione attiva: riavvia per avviare il nuovo deployment. Controlla prima e dopo con 'rpm-ostree status'.
+
+Non usare dnf per modificare il sistema host immutabile; preferisci gli aggiornamenti gestiti dalla distribuzione e Flatpak per le applicazioni."""
+example = "rpm-ostree upgrade"
+risk = "caution"
+distros = ["bazzite"]
+
+[[command]]
+title = "Aggiungi pacchetto al sistema host"
+command = "sudo rpm-ostree install <pacchetto>"
+description = "Crea un nuovo deployment con un pacchetto RPM aggiunto al sistema."
+category = "Pacchetti"
+needs_edit = true
+guide = """
+Il layering modifica l'immagine host e richiede un riavvio per diventare attivo.
+
+Su Bazzite preferisci, quando possibile, Flatpak per le app e Distrobox per strumenti CLI o ambienti di sviluppo. Layera solo componenti che devono davvero risiedere sull'host.
+
+Controlla la transazione con 'rpm-ostree status'; per annullare il layering usa rpm-ostree uninstall e riavvia."""
+example = "sudo rpm-ostree install htop"
+risk = "caution"
+distros = ["bazzite"]
+
+[[command]]
+title = "Rimuovi pacchetto layered"
+command = "sudo rpm-ostree uninstall <pacchetto>"
+description = "Prepara un deployment senza il pacchetto aggiunto tramite layering."
+category = "Pacchetti"
+needs_edit = true
+guide = """
+La modifica è staged e diventa attiva dopo un riavvio.
+
+Questo comando riguarda i pacchetti layered, non le applicazioni Flatpak. Prima controlla 'rpm-ostree status' e verifica il nome del pacchetto installato."""
+example = "sudo rpm-ostree uninstall htop"
+risk = "caution"
+distros = ["bazzite"]
+
+[[command]]
+title = "Elenco container Distrobox"
+command = "distrobox list"
+description = "Mostra gli ambienti Distrobox configurati."
+category = "Sviluppo"
+needs_edit = false
+guide = """
+Distrobox crea ambienti container integrati con la home dell'utente, utili per tool di sviluppo e CLI senza aggiungerli all'immagine host.
+
+COMANDI UTILI
+enter NOME: apre una shell nell'ambiente.
+create --name NOME --image IMMAGINE: crea un ambiente.
+rm NOME: elimina un ambiente e i suoi dati nel container; controlla prima il nome.
+
+L'ambiente deve esistere prima di usare enter."""
+example = "distrobox list"
+risk = "safe"
+distros = ["bazzite"]
+
+[[command]]
+title = "Installa app Flatpak"
+command = "flatpak install flathub <app_id>"
+description = "Sostituisci <app_id> con l'identificativo dell'app."
+category = "Pacchetti"
+needs_edit = true
+guide = """
+Installa un'applicazione dalla remota Flathub usando il suo ID completo.
+
+Prima cerca l'app con 'flatpak search TESTO' e verifica remota e ID. Flatpak può chiedere di installare runtime aggiuntivi; controlla l'elenco prima di confermare.
+
+Per installare solo per l'utente usa --user; per tutti gli utenti usa --system."""
+example = "flatpak install --user flathub org.videolan.VLC"
+risk = "caution"
+distros = ["bazzite"]
+
+[[command]]
+title = "Cerca app Flatpak"
+command = "flatpak search <testo>"
+description = "Cerca applicazioni nelle remotes Flatpak configurate."
+category = "Pacchetti"
+needs_edit = true
+guide = """
+Usa il risultato per ricavare l'ID applicazione e la remota corretta.
+
+Le remotes possono avere scope utente o sistema. Controllale con 'flatpak remotes --show-details'."""
+example = "flatpak search 'video editor'"
+risk = "safe"
+distros = ["bazzite"]
+
+[[command]]
+title = "App Flatpak installate"
+command = "flatpak list --app"
+description = "Elenca le applicazioni Flatpak presenti."
+category = "Pacchetti"
+needs_edit = false
+guide = """
+Flatpak separa applicazioni e runtime.
+
+VARIANTI
+flatpak list: app e runtime.
+flatpak list --app: solo app.
+flatpak list --runtime: solo runtime.
+flatpak info APP_ID: dettagli, versione e origine."""
+example = "flatpak list --app"
+risk = "safe"
+distros = ["bazzite"]
+
+[[command]]
+title = "Pacchetti RPM installati"
+command = "rpm -qa"
+description = "Elenca i pacchetti presenti nel deployment avviato."
+category = "Pacchetti"
+needs_edit = false
+guide = "Il database RPM descrive il deployment corrente; non distingue da solo i pacchetti layered. Usa rpm-ostree status per controllare deployment e layering."
+example = "rpm -qa"
+risk = "safe"
+distros = ["bazzite"]
+
+[[command]]
+title = "Pacchetto proprietario di un file RPM"
+command = "rpm -qf <percorso>"
+description = "Individua il pacchetto del deployment che fornisce un file."
+category = "Pacchetti"
+needs_edit = true
+guide = "Interroga il database RPM del deployment avviato, senza modificare l'immagine. Non cerca file nei repository remoti."
+example = "rpm -qf /usr/bin/rpm"
+risk = "safe"
+distros = ["bazzite"]
+
+[[command]]
+title = "Aggiorna sistema"
+command = "sudo pacman -Syu"
+description = "Sincronizza i repository e aggiorna il sistema."
+category = "Pacchetti"
+needs_edit = false
+guide = """
+Esegue un aggiornamento completo: -S sincronizza i database, -y li aggiorna e -u aggiorna i pacchetti installati.
+
+SU ARCH
+Evita aggiornamenti parziali. Non usare 'pacman -Sy NOME' per installare un singolo pacchetto lasciando il resto del sistema non aggiornato: può creare incompatibilità ABI. Esegui l'aggiornamento completo e leggi sempre il riepilogo."""
+example = "sudo pacman -Syu"
+risk = "safe"
+distros = ["arch"]
+
+[[command]]
+title = "Installa pacchetto"
+command = "sudo pacman -S <pacchetto>"
+description = "Sostituisci <pacchetto> con il nome del pacchetto."
+category = "Pacchetti"
+needs_edit = true
+guide = """
+-S installa un pacchetto dai repository sincronizzati.
+
+VARIANTI
+-S --needed NOME: evita la reinstallazione se è già aggiornato.
+-Syu NOME: prima aggiorna l'intero sistema, poi installa il pacchetto.
+-U ./pacchetto.pkg.tar.zst: installa un pacchetto locale.
+
+Non aggiornare solo i database con -Sy e poi installare un pacchetto: Arch richiede aggiornamenti completi per evitare partial upgrades."""
+example = "sudo pacman -S --needed htop"
+risk = "safe"
+distros = ["arch"]
+
+[[command]]
+title = "Cerca pacchetto"
+command = "pacman -Ss <testo>"
+description = "Cerca un pacchetto nei repository."
+category = "Pacchetti"
+needs_edit = true
+guide = """
+-Ss cerca nei nomi e nelle descrizioni dei database sincronizzati.
+
+VARIANTI
+-Qs TESTO: cerca tra i pacchetti installati.
+-Si NOME: dettagli del pacchetto remoto.
+-Qi NOME: dettagli del pacchetto installato.
+
+Per cercare file installati da un pacchetto usa 'pacman -Ql NOME'."""
+example = "pacman -Ss 'system monitor'"
+risk = "safe"
+distros = ["arch"]
+
+[[command]]
+title = "Dettagli pacchetto installato"
+command = "pacman -Qi <pacchetto>"
+description = "Mostra versione, dipendenze, installazione e descrizione locale."
+category = "Pacchetti"
+needs_edit = true
+guide = """
+Interroga il database locale, senza rete.
+
+VARIANTI
+pacman -Si NOME: informazioni dal repository.
+pacman -Ql NOME: file installati.
+pacman -Qk NOME: controllo dei file presenti.
+pacman -Qdt: dipendenze installate come dipendenze e non più richieste."""
+example = "pacman -Qi linux"
+risk = "safe"
+distros = ["arch"]
+
+[[command]]
+title = "Rimuovi pacchetto Arch"
+command = "sudo pacman -Rns <pacchetto>"
+description = "Rimuove un pacchetto e le dipendenze non più necessarie."
+category = "Pacchetti"
+needs_edit = true
+guide = """
+-R rimuove il pacchetto.
+-n non salva i file di configurazione come .pacsave.
+-s rimuove anche le dipendenze che non sono richieste da altri pacchetti.
+
+Controlla la transazione prima di confermare. Per la sola rimozione usa '-R NOME'; per vedere gli orfani senza rimuoverli usa 'pacman -Qdt'."""
+example = "sudo pacman -Rns htop"
+risk = "safe"
+distros = ["arch"]
+
+[[command]]
+title = "Pacchetti installati Arch"
+command = "pacman -Q"
+description = "Elenca i pacchetti installati e le versioni."
+category = "Pacchetti"
+needs_edit = false
+guide = "Interroga il database locale. -Qe mostra pacchetti installati esplicitamente; -Qdt mostra dipendenze orfane, senza rimuoverle."
+example = "pacman -Qe"
+risk = "safe"
+distros = ["arch"]
+
+[[command]]
+title = "Pacchetto proprietario di un file"
+command = "pacman -Qo <percorso>"
+description = "Individua il pacchetto installato che possiede un file."
+category = "Pacchetti"
+needs_edit = true
+guide = "pacman -Qo interroga il database locale, non i repository remoti. Per file non installati possono essere necessari strumenti opzionali come pkgfile o pacman -F con database sincronizzato."
+example = "pacman -Qo /usr/bin/pacman"
+risk = "safe"
+distros = ["arch"]
+
+[[command]]
+title = "Cronologia pacman"
+command = "tail -n 100 /var/log/pacman.log"
+description = "Mostra le operazioni recenti registrate da pacman."
+category = "Pacchetti"
+needs_edit = false
+guide = "Il log registra installazioni e aggiornamenti, ma non offre un equivalente automatico diretto di dnf history undo. Il file può essere assente o ruotato; controlla i backup prima di tornare a versioni precedenti."
+example = "tail -n 100 /var/log/pacman.log"
+risk = "safe"
+distros = ["arch"]
+
+[[command]]
+title = "Gruppi pacman"
+command = "pacman -Sg"
+description = "Elenca i gruppi disponibili nei database sincronizzati."
+category = "Pacchetti"
+needs_edit = false
+guide = "Un gruppo Arch non coincide necessariamente con un gruppo DNF. Usa pacman -Sg NOME per vedere i componenti, senza installarli."
+example = "pacman -Sg"
+risk = "safe"
+distros = ["arch"]
+
+[[command]]
+title = "Pulisci cache pacman"
+command = "sudo pacman -Sc"
+description = "Propone la rimozione dei pacchetti non installati dalla cache."
+category = "Pacchetti"
+needs_edit = true
+guide = "ATTENZIONE: dopo la pulizia può essere più difficile tornare a una versione precedente. Leggi e conferma le richieste; -Scc elimina tutta la cache e ha un impatto maggiore. paccache, se installato, permette di mantenere un numero scelto di versioni."
+example = "sudo pacman -Sc"
+risk = "safe"
+distros = ["arch"]
+
+[[command]]
+title = "Aggiorna repository"
+command = "sudo zypper refresh"
+description = "Aggiorna i metadati dei repository."
+category = "Pacchetti"
+needs_edit = false
+guide = """
+Scarica i metadati aggiornati dei repository configurati; non aggiorna i pacchetti installati.
+
+VARIANTI
+sudo zypper refresh --force: forza il refresh.
+zypper lr -u: elenca repository e URL.
+zypper refresh NOME: aggiorna un repository specifico.
+
+Se un repository non risponde, controlla URL e stato prima di disabilitarlo."""
+example = "sudo zypper refresh"
+risk = "safe"
+distros = ["opensuse"]
+
+[[command]]
+title = "Aggiorna sistema"
+command = "sudo zypper update"
+description = "Aggiorna i pacchetti installati."
+category = "Pacchetti"
+needs_edit = false
+guide = """
+Aggiorna pacchetti installati alle versioni disponibili. zypper mostra dipendenze, cambi di fornitore e rimozioni prima di chiedere conferma.
+
+DIFFERENZA TRA EDIZIONI
+Su openSUSE Leap si usa normalmente 'zypper update' per aggiornamenti dei pacchetti.
+Su Tumbleweed gli aggiornamenti di distribuzione si fanno normalmente con 'zypper dup' dopo aver aggiornato i repository.
+
+Non usare dup alla cieca su Leap: verifica prima l'edizione e leggi la transazione."""
+example = "sudo zypper update"
+risk = "safe"
+distros = ["opensuse"]
+
+[[command]]
+title = "Aggiorna openSUSE Tumbleweed"
+command = "sudo zypper dup"
+description = "Esegue la distribuzione upgrade usata per mantenere Tumbleweed allineata ai repository."
+category = "Pacchetti"
+needs_edit = false
+guide = """
+dup risolve l'intera distribuzione e può installare, aggiornare o rimuovere pacchetti, anche per cambi di fornitore.
+
+Usalo per Tumbleweed seguendo le istruzioni ufficiali e dopo 'sudo zypper refresh'. Non è il comando generico per aggiornare Leap.
+
+--dry-run simula la risoluzione. --allow-vendor-change consente cambi di fornitore: non abilitarlo senza averne compreso gli effetti."""
+example = "sudo zypper dup --dry-run"
+risk = "safe"
+distros = ["opensuse"]
+
+[[command]]
+title = "Installa pacchetto"
+command = "sudo zypper install <pacchetto>"
+description = "Sostituisci <pacchetto> con il nome del pacchetto."
+category = "Pacchetti"
+needs_edit = true
+guide = """
+Installa il pacchetto e le dipendenze risolte dai repository abilitati.
+
+VARIANTI
+--dry-run: simula senza applicare.
+--no-recommends: non installa pacchetti raccomandati.
+--from NOME: sceglie un repository specifico.
+
+Controlla sempre il riepilogo, specialmente se propone vendor change o rimozioni."""
+example = "sudo zypper install --no-recommends htop"
+risk = "caution"
+distros = ["opensuse"]
+
+[[command]]
+title = "Cerca pacchetto"
+command = "zypper search <testo>"
+description = "Cerca un pacchetto nei repository."
+category = "Pacchetti"
+needs_edit = true
+guide = """
+Cerca nei nomi dei pacchetti e, con l'opzione details, anche nelle descrizioni.
+
+VARIANTI
+zypper search --details TESTO: include descrizione.
+zypper search --installed-only TESTO: limita ai pacchetti installati.
+zypper info NOME: metadati e dipendenze.
+zypper what-provides PERCORSO: cerca il pacchetto che fornisce un file.
+
+Aggiorna prima gli indici con zypper refresh se i risultati sembrano obsoleti."""
+example = "zypper search --details 'system monitor'"
+risk = "safe"
+distros = ["opensuse"]
+
+[[command]]
+title = "Informazioni pacchetto openSUSE"
+command = "zypper info <pacchetto>"
+description = "Mostra versione, repository, dipendenze e descrizione."
+category = "Pacchetti"
+needs_edit = true
+guide = """
+Interroga i metadati senza installare il pacchetto.
+
+Per trovare quale pacchetto contiene un file usa 'zypper search --provides /percorso/file' o 'zypper what-provides /percorso/file'. I risultati dipendono dai repository abilitati."""
+example = "zypper info NetworkManager"
+risk = "safe"
+distros = ["opensuse"]
+
+[[command]]
+title = "Rimuovi pacchetto openSUSE"
+command = "sudo zypper remove <pacchetto>"
+description = "Rimuove un pacchetto dopo aver mostrato le dipendenze coinvolte."
+category = "Pacchetti"
+needs_edit = true
+guide = """
+zypper propone la soluzione e chiede conferma.
+
+--dry-run simula la transazione. Controlla se la soluzione rimuove componenti desktop o applicazioni che vuoi mantenere. Per annullare al prompt, rispondi no."""
+example = "sudo zypper remove htop --dry-run"
+risk = "caution"
+distros = ["opensuse"]
+
+[[command]]
+title = "Pacchetti installati openSUSE"
+command = "zypper search --installed-only"
+description = "Elenca i pacchetti installati noti a zypper."
+category = "Pacchetti"
+needs_edit = false
+guide = "L'opzione --installed-only limita l'elenco ai pacchetti presenti. In alternativa rpm -qa interroga il database RPM locale."
+example = "zypper search --installed-only"
+risk = "caution"
+distros = ["opensuse"]
+
+[[command]]
+title = "Pacchetto proprietario di un file RPM"
+command = "rpm -qf <percorso>"
+description = "Mostra il pacchetto installato proprietario di un file."
+category = "Pacchetti"
+needs_edit = true
+guide = "rpm -qf consulta solo il database locale. Per cercare nei repository usa zypper what-provides PERCORSO, con metadati disponibili."
+example = "rpm -qf /usr/bin/rpm"
+risk = "safe"
+distros = ["opensuse"]
+
+[[command]]
+title = "Cronologia zypper"
+command = "tail -n 100 /var/log/zypp/history"
+description = "Mostra le operazioni recenti registrate da libzypp."
+category = "Pacchetti"
+needs_edit = false
+guide = "Il file può essere assente, ruotato o richiedere permessi. Non equivale a un comando automatico di annullamento DNF: verifica versione e snapshot prima di eventuali ripristini."
+example = "tail -n 100 /var/log/zypp/history"
+risk = "safe"
+distros = ["opensuse"]
+
+[[command]]
+title = "Pattern openSUSE"
+command = "zypper patterns"
+description = "Elenca i pattern software disponibili."
+category = "Pacchetti"
+needs_edit = false
+guide = "I pattern openSUSE raggruppano software correlato ma non corrispondono necessariamente ai gruppi DNF. Consulta i dettagli e la transazione prima di installarne uno."
+example = "zypper patterns"
+risk = "safe"
+distros = ["opensuse"]
+
+[[command]]
+title = "Pulisci cache zypper"
+command = "sudo zypper clean"
+description = "Pulisce i file temporanei di zypper."
+category = "Pacchetti"
+needs_edit = true
+guide = "ATTENZIONE: la pulizia può richiedere nuovi download di pacchetti o metadati. Controlla le opzioni disponibili con zypper clean --help; non rimuove i pacchetti già installati."
+example = "sudo zypper clean"
+risk = "caution"
+distros = ["opensuse"]
+
+[[command]]
+title = "Stato firewalld openSUSE"
+command = "sudo firewall-cmd --state"
+description = "Verifica se firewalld è attivo; la disponibilità dipende dal setup scelto."
+category = "Firewall e sicurezza"
+needs_edit = false
+guide = """
+Su molte installazioni openSUSE firewalld è il frontend del firewall. Verifica che sia il gestore attivo prima di usarlo; non avviare un secondo frontend in parallelo.
+
+Per trovare interfacce e zone usa --get-active-zones; per visualizzare regole usa --list-all."""
+example = "sudo firewall-cmd --state"
+risk = "safe"
+distros = ["opensuse"]
+
+[[command]]
+title = "Zone firewalld openSUSE"
+command = "sudo firewall-cmd --get-active-zones"
+description = "Mostra zone e interfacce associate nel firewall."
+category = "Firewall e sicurezza"
+needs_edit = false
+guide = """
+Una zona stabilisce il livello di fiducia e le regole applicate a una scheda.
+
+Controlla la zona attiva prima di aggiungere porte. Per esaminare una zona specifica usa '--zone=NOME --list-all'."""
+example = "sudo firewall-cmd --zone=public --list-all"
+risk = "safe"
+distros = ["opensuse"]
+
+[[command]]
+title = "Aggiungi porta firewalld openSUSE"
+command = "sudo firewall-cmd --add-port=<porta>/tcp --permanent"
+description = "Salva una porta nella configurazione permanente della zona firewalld."
+category = "Firewall e sicurezza"
+needs_edit = true
+guide = """
+Scegli la zona corretta con --zone=NOME. Dopo la modifica permanente esegui 'sudo firewall-cmd --reload'.
+
+Puoi consentire un servizio noto con --add-service=NOME invece di una porta grezza. Apri solo ciò che serve e verifica poi con --list-all."""
+example = "sudo firewall-cmd --zone=public --add-port=8443/tcp --permanent"
+risk = "caution"
+distros = ["opensuse"]
+
+[[command]]
+title = "Applica regole firewalld openSUSE"
+command = "sudo firewall-cmd --reload"
+description = "Applica le modifiche permanenti al firewall runtime."
+category = "Firewall e sicurezza"
+needs_edit = false
+guide = "Dopo il reload, controlla la zona con 'sudo firewall-cmd --zone=public --list-all'. Le regole runtime temporanee non salvate possono essere rimpiazzate."
+example = "sudo firewall-cmd --reload"
+risk = "caution"
+distros = ["opensuse"]
+
+[[command]]
+title = "Messaggi del kernel"
+command = "dmesg"
+description = "Mostra il buffer dei messaggi del kernel con orari leggibili."
+category = "Avvio e kernel"
+needs_edit = false
+guide = """
+Mostra il buffer del kernel senza modificarlo. Alpine usa spesso BusyBox, il cui dmesg può avere opzioni diverse dalla versione util-linux; controlla 'dmesg --help'.
+
+La lettura può richiedere privilegi. I log possono contenere dati hardware sensibili."""
+example = "dmesg"
+risk = "safe"
+distros = ["alpine"]
+
+[[command]]
+title = "Processi ordinati per CPU"
+command = "top"
+description = "Mostra processi e utilizzo delle risorse aggiornati in tempo reale."
+category = "Prestazioni e processi"
+needs_edit = false
+guide = "Mostra i processi in modo interattivo; premi q per uscire. Alpine usa spesso il top di BusyBox: opzioni e tasti possono differire da procps. Per i dettagli disponibili consulta 'top --help'."
+example = "top"
+risk = "safe"
+distros = ["alpine"]
+
+[[command]]
+title = "Umask della shell"
+command = "umask"
+description = "Mostra i permessi predefiniti sottratti alla creazione di nuovi file."
+category = "Utenti e permessi"
+needs_edit = false
+guide = "Mostra la maschera dei permessi della shell in formato ottale. Le opzioni dei builtin umask variano tra shell; una modifica vale per la shell corrente e i suoi processi figli."
+example = "umask"
+risk = "caution"
+distros = ["alpine"]
+
+[[command]]
+title = "Aggiorna repository"
+command = "sudo apk update"
+description = "Aggiorna l'indice dei pacchetti."
+category = "Pacchetti"
+needs_edit = false
+guide = """
+Scarica gli indici aggiornati dai repository configurati. Non aggiorna i pacchetti installati.
+
+apk mantiene un database locale dei pacchetti disponibili; se una versione non compare, verifica /etc/apk/repositories e la connettività.
+
+Aggiorna gli indici prima di installare o aggiornare."""
+example = "sudo apk update"
+risk = "safe"
+distros = ["alpine"]
+
+[[command]]
+title = "Aggiorna sistema"
+command = "sudo apk upgrade"
+description = "Aggiorna i pacchetti installati."
+category = "Pacchetti"
+needs_edit = false
+guide = """
+Aggiorna i pacchetti installati alle versioni presenti negli indici apk.
+
+VARIANTI
+apk upgrade: aggiorna i pacchetti installati.
+apk upgrade --available: forza l'allineamento alle versioni disponibili nei repository.
+
+Controlla i repository e la transazione prima di confermare. Alpine può essere installata in modalità stable o edge: non mescolare i repository senza una scelta consapevole."""
+example = "sudo apk upgrade"
+risk = "caution"
+distros = ["alpine"]
+
+[[command]]
+title = "Installa pacchetto"
+command = "sudo apk add <pacchetto>"
+description = "Sostituisci <pacchetto> con il nome del pacchetto."
+category = "Pacchetti"
+needs_edit = true
+guide = """
+Installa il pacchetto e le dipendenze.
+
+OPZIONI
+--no-cache: evita di conservare gli indici nella cache locale.
+--virtual NOME: crea un gruppo virtuale di dipendenze, utile per tool temporanei di build.
+
+Esempio: aggiungi le dipendenze sotto .build-deps e rimuovi il gruppo dopo la compilazione con 'apk del .build-deps'. Controlla sempre i repository selezionati."""
+example = "sudo apk add --no-cache curl"
+risk = "safe"
+distros = ["alpine"]
+
+[[command]]
+title = "Cerca pacchetto"
+command = "apk search <testo>"
+description = "Cerca un pacchetto disponibile."
+category = "Pacchetti"
+needs_edit = true
+guide = """
+Cerca nei nomi dei pacchetti presenti negli indici locali.
+
+VARIANTI
+apk search -e NOME: corrispondenza esatta.
+apk search -d TESTO: cerca anche nelle descrizioni.
+apk info NOME: dettagli di un pacchetto.
+apk info -L NOME: file installati dal pacchetto.
+
+Usa 'apk update' se i risultati sono obsoleti."""
+example = "apk search -d 'network tools'"
+risk = "safe"
+distros = ["alpine"]
+
+[[command]]
+title = "Informazioni pacchetto Alpine"
+command = "apk info <pacchetto>"
+description = "Mostra descrizione e metadati del pacchetto."
+category = "Pacchetti"
+needs_edit = true
+guide = """
+apk info interroga il database locale.
+
+VARIANTI
+apk info -e NOME: verifica se è installato.
+apk info -L NOME: elenca i file installati.
+apk info -R NOME: dipendenze.
+apk info -r NOME: pacchetti che dipendono da esso.
+apk info -W /percorso/file: pacchetto proprietario del file."""
+example = "apk info -e curl"
+risk = "safe"
+distros = ["alpine"]
+
+[[command]]
+title = "Rimuovi pacchetto Alpine"
+command = "sudo apk del <pacchetto>"
+description = "Disinstalla un pacchetto e le dipendenze non più necessarie."
+category = "Pacchetti"
+needs_edit = true
+guide = """
+apk del rimuove i pacchetti selezionati e mostra gli effetti sulle dipendenze.
+
+Per eliminare un gruppo di strumenti installato con --virtual usa il nome del gruppo, ad esempio .build-deps. Verifica attentamente che non contenga componenti necessari al sistema."""
+example = "sudo apk del .build-deps"
+risk = "safe"
+distros = ["alpine"]
+
+[[command]]
+title = "Pacchetti installati Alpine"
+command = "apk info"
+description = "Elenca i pacchetti installati nel sistema."
+category = "Pacchetti"
+needs_edit = false
+guide = """
+Senza argomenti apk info mostra l'elenco dei pacchetti registrati come installati.
+
+Per filtrare puoi usare la shell, ad esempio 'apk info | grep -i python'. Per conoscere i file forniti da un pacchetto usa 'apk info -L NOME'."""
+example = "apk info | sort"
+risk = "safe"
+distros = ["alpine"]
+
+[[command]]
+title = "Pacchetto proprietario di un file"
+command = "apk info -W <percorso>"
+description = "Individua il pacchetto installato proprietario di un file."
+category = "Pacchetti"
+needs_edit = true
+guide = "apk info -W consulta il database dei pacchetti installati, non i file nei repository remoti. La disponibilità delle opzioni dipende dalla versione di apk."
+example = "apk info -W /sbin/apk"
+risk = "safe"
+distros = ["alpine"]
+
+[[command]]
+title = "Cache APK configurata"
+command = "ls -l /etc/apk/cache"
+description = "Mostra la cache APK, se configurata."
+category = "Pacchetti"
+needs_edit = false
+guide = "Alpine non mantiene sempre una cache APK persistente: /etc/apk/cache può essere assente o un collegamento a una directory configurata. Esamina la configurazione e le opzioni della tua versione prima di eliminare file."
+example = "ls -l /etc/apk/cache"
+risk = "safe"
+distros = ["alpine"]
+
+[[command]]
+title = "Riavvia servizio OpenRC"
+command = "sudo rc-service <servizio> restart"
+description = "Riavvia un servizio gestito da OpenRC."
+category = "Servizi e log"
+needs_edit = true
+guide = "Il riavvio può interrompere connessioni o applicazioni. Controlla prima il nome con rc-status -a e dopo con rc-service NOME status."
+example = "sudo rc-service networking restart"
+risk = "caution"
+distros = ["alpine"]
+
+[[command]]
+title = "Servizi abilitati OpenRC"
+command = "rc-update show"
+description = "Mostra l'associazione dei servizi ai runlevel."
+category = "Servizi e log"
+needs_edit = false
+guide = "Comando informativo: le colonne indicano i runlevel configurati. Lo stato effettivo dei servizi si controlla con rc-status -a."
+example = "rc-update show"
+risk = "safe"
+distros = ["alpine"]
+
+[[command]]
+title = "Servizi OpenRC"
+command = "rc-status -a"
+description = "Mostra gli script di servizio e il runlevel corrente in Alpine Linux."
+category = "Servizi e log"
+needs_edit = false
+guide = """
+Alpine usa OpenRC e non systemd: systemctl e journalctl non sono i comandi di gestione standard.
+
+VARIANTI
+rc-status: riepilogo runlevel corrente.
+rc-service NOME status: stato di un servizio.
+rc-service NOME restart: riavvia un servizio.
+rc-update show: servizi associati ai runlevel.
+
+I log dipendono dal servizio syslog configurato; spesso sono consultabili con logread o nei file sotto /var/log."""
+example = "rc-status -a"
+risk = "safe"
+distros = ["alpine"]
+
+[[command]]
+title = "Stato servizio OpenRC"
+command = "rc-service <servizio> status"
+description = "Mostra lo stato di uno script di servizio OpenRC."
+category = "Servizi e log"
+needs_edit = true
+guide = """
+Sostituisci il segnaposto con il nome dello script in /etc/init.d, senza il percorso.
+
+VARIANTI
+start: avvia.
+stop: arresta.
+restart: riavvia.
+
+Per avviare automaticamente un servizio a ogni boot usa rc-update add NOME default; verifica prima che sia il runlevel appropriato."""
+example = "rc-service networking status"
+risk = "safe"
+distros = ["alpine"]
+
+[[command]]
+title = "Abilita servizio OpenRC"
+command = "sudo rc-update add <servizio> default"
+description = "Aggiunge un servizio al runlevel default, così parte al boot."
+category = "Servizi e log"
+needs_edit = true
+guide = """
+OpenRC associa gli script ai runlevel.
+
+Per rimuovere l'avvio automatico usa 'sudo rc-update del NOME default'. Il comando non avvia né arresta immediatamente il servizio: usa rc-service per quello.
+
+Controlla il runlevel con 'rc-update show'."""
+example = "sudo rc-update add sshd default"
+risk = "safe"
+distros = ["alpine"]
+
+[[command]]
+title = "Log recenti Alpine"
+command = "logread"
+description = "Legge i messaggi disponibili dal servizio syslog, se configurato."
+category = "Servizi e log"
+needs_edit = false
+guide = """
+A differenza delle distribuzioni systemd, Alpine non offre il journal systemd come archivio standard.
+
+La disponibilità e la posizione dei log dipendono dal demone syslog installato. Per il kernel usa 'dmesg'; per log persistenti consulta la configurazione in /etc/conf.d e /var/log."""
+example = "logread"
+risk = "safe"
+distros = ["alpine"]
+
+[[command]]
+title = "Informazioni distribuzione"
+command = "cat /etc/os-release"
+description = "Mostra i dettagli della distribuzione installata."
+category = "Sistema"
+needs_edit = false
+guide = ""
+example = ""
+risk = "safe"
+distros = ["other"]

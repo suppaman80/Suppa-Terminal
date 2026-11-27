@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Suppa-Terminal
+Comment=Native Linux terminal with a distribution-aware command catalog
+Exec=suppa-terminal
+Icon=suppa-terminal
+Terminal=false
+Type=Application
+Categories=System;TerminalEmulator;
+StartupNotify=true
+StartupWMClass=suppa-terminal

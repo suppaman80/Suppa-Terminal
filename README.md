@@ -2,6 +2,9 @@
 
 [Project website](https://suppaman80.github.io/Suppa-Terminal/)
 
+[Download the Linux x86_64 AppImage](https://github.com/suppaman80/Suppa-Terminal/releases/latest).
+Make the downloaded file executable before launching it.
+
 Suppa-Terminal is a native Linux terminal built with Rust, egui, and an
 embedded Alacritty terminal backend. Its command catalog adapts to the
 distribution selected at startup.

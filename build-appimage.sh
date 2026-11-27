@@ -40,7 +40,7 @@ ICON_FILE="$SCRIPT_DIR/assets/suppa-terminal.png"
 APP_EXECUTABLE="$SCRIPT_DIR/target/release/suppa-terminal"
 
 mkdir -p "$OUTPUT_DIR"
-cargo build --release
+cargo build --release --locked
 install -Dm644 "$DESKTOP_FILE" "$APPDIR/usr/share/applications/suppa-terminal.desktop"
 install -Dm644 "$ICON_FILE" "$APPDIR/usr/share/icons/hicolor/512x512/apps/suppa-terminal.png"
 install -Dm644 "$SCRIPT_DIR/LICENSE" "$APPDIR/usr/share/licenses/suppa-terminal/LICENSE"
